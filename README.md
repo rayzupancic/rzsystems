@@ -1,6 +1,6 @@
 # rzsystems.com
 
-One-page static site for RZSystems — Systems & Security Consulting for construction companies. Plain HTML/CSS, no build step.
+One-page static site for RZSystems — cybersecurity consulting for construction companies. Plain HTML/CSS, no build step.
 
 ## Files
 
@@ -11,7 +11,7 @@ One-page static site for RZSystems — Systems & Security Consulting for constru
 
 ## Deploy (Cloudflare Pages + GitHub)
 
-1. `git init && git add . && git commit -m "Initial site"` and push to a GitHub repo.
+1. Push `main` to github.com/rayzupancic/rzsystems.
 2. In Cloudflare: Workers & Pages → Create → Pages → Connect to Git → pick the repo.
 3. Build settings: framework preset **None**, build command blank, output directory `/`.
 4. Add the custom domain `rzsystems.com` under the project's Custom Domains tab (DNS is automatic if the domain is on Cloudflare).

@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RZSystems — Systems &amp; Security Consulting for Construction Companies</title>
-<meta name="description" content="RZSystems helps small and mid-sized construction companies run reliable, secure technology — CIS-based security, networking, VOIP, Google Workspace, fleet and ERP automation.">
+<title>RZSystems — Cybersecurity Consulting for Construction Companies</title>
+<meta name="description" content="RZSystems protects small and mid-sized construction companies from wire fraud, ransomware, and email compromise with practical security built on the CIS Critical Security Controls.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
   :root {
     --navy: #1B2A41;
-    --navy-deep: #12203350;
+    --ink: #0F1826;
     --steel: #3E4A56;
     --steel-light: #8A97A5;
     --orange: #F26A1B;
@@ -17,134 +17,125 @@
     --bg: #F5F7F9;
     --white: #FFFFFF;
     --text: #2A333C;
+    --line: #2E4158;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    color: var(--text);
-    background: var(--bg);
-    line-height: 1.65;
+    color: var(--text); background: var(--bg); line-height: 1.65;
   }
   h1, h2, h3 { line-height: 1.2; color: var(--navy); }
   a { color: var(--orange-dark); }
 
   /* ---------- Header ---------- */
-  header {
-    position: sticky; top: 0; z-index: 100;
-    background: var(--navy);
-    box-shadow: 0 2px 10px rgba(0,0,0,.25);
-  }
-  .nav-inner {
-    max-width: 1100px; margin: 0 auto; padding: 12px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  }
+  header { position: sticky; top: 0; z-index: 100; background: var(--ink); box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+  .nav-inner { max-width: 1100px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .brand svg { height: 44px; width: auto; display: block; }
   .brand-text { display: flex; flex-direction: column; }
   .brand-name { font-size: 1.25rem; font-weight: 800; letter-spacing: .02em; color: var(--white); }
   .brand-name .rz { color: var(--orange); }
   .brand-tag { font-size: .62rem; letter-spacing: .22em; color: var(--steel-light); text-transform: uppercase; }
-  nav ul { display: flex; gap: 22px; list-style: none; }
+  nav ul { display: flex; gap: 22px; list-style: none; align-items: center; }
   nav a { color: #D7DEE6; text-decoration: none; font-size: .92rem; font-weight: 600; }
   nav a:hover { color: var(--orange); }
-  .nav-cta {
-    background: var(--orange); color: var(--white) !important;
-    padding: 8px 16px; border-radius: 4px;
-  }
-  .nav-cta:hover { background: var(--orange-dark); color: var(--white) !important; }
-  @media (max-width: 820px) { nav ul { display: none; } }
+  .nav-cta { background: var(--orange); color: var(--white) !important; padding: 8px 16px; border-radius: 4px; }
+  .nav-cta:hover { background: var(--orange-dark); }
+  @media (max-width: 860px) { nav ul { display: none; } }
 
   /* ---------- Hero ---------- */
   .hero {
-    background: linear-gradient(160deg, var(--navy) 0%, #24384F 60%, #2C4258 100%);
-    color: var(--white); padding: 88px 24px 96px;
-    position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 80% 20%, #24384F 0%, var(--ink) 65%);
+    color: var(--white); padding: 92px 24px 100px; position: relative; overflow: hidden;
   }
-  .hero::after { /* subtle hex pattern */
-    content: ""; position: absolute; inset: 0; opacity: .06; pointer-events: none;
+  .hero::after {
+    content: ""; position: absolute; inset: 0; opacity: .05; pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpolygon points='28,0 56,17 56,50 28,67 0,50 0,17' fill='none' stroke='white' stroke-width='2'/%3E%3Cpolygon points='28,66 56,83 56,116 28,133 0,116 0,83' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E");
     background-size: 56px 100px;
   }
-  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
-  .hero .kicker {
-    color: var(--orange); font-weight: 700; letter-spacing: .18em;
-    text-transform: uppercase; font-size: .8rem;
-  }
-  .hero h1 { color: var(--white); font-size: clamp(1.9rem, 4.5vw, 3.1rem); margin: 14px 0 20px; max-width: 780px; }
-  .hero p.lede { font-size: 1.15rem; color: #C9D3DD; max-width: 680px; margin-bottom: 34px; }
-  .btn {
-    display: inline-block; text-decoration: none; font-weight: 700; border-radius: 4px;
-    padding: 14px 26px; font-size: 1rem;
-  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center; }
+  .kicker { color: var(--orange); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: .8rem; }
+  .hero h1 { color: var(--white); font-size: clamp(2rem, 4.6vw, 3.2rem); margin: 14px 0 20px; }
+  .hero p.lede { font-size: 1.15rem; color: #C9D3DD; margin-bottom: 34px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 700; border-radius: 4px; padding: 14px 26px; font-size: 1rem; }
   .btn-primary { background: var(--orange); color: var(--white); }
   .btn-primary:hover { background: var(--orange-dark); }
   .btn-ghost { border: 2px solid var(--steel-light); color: var(--white); margin-left: 12px; }
   .btn-ghost:hover { border-color: var(--white); }
+  .hero-panel { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 10px; padding: 26px; }
+  .hero-panel h3 { color: var(--white); font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 14px; }
+  .hero-panel ul { list-style: none; }
+  .hero-panel li { padding: 10px 0 10px 28px; position: relative; color: #C9D3DD; font-size: .95rem; border-bottom: 1px solid var(--line); }
+  .hero-panel li:last-child { border-bottom: none; }
+  .hero-panel li::before { content: "✕"; color: var(--orange); position: absolute; left: 2px; font-weight: 800; }
+  @media (max-width: 860px) { .hero-inner { grid-template-columns: 1fr; } .btn-ghost { margin: 12px 0 0; } }
 
   /* ---------- Sections ---------- */
-  section { padding: 72px 24px; }
+  section { padding: 76px 24px; }
   .inner { max-width: 1100px; margin: 0 auto; }
-  .section-kicker {
-    color: var(--orange-dark); font-weight: 700; letter-spacing: .16em;
-    text-transform: uppercase; font-size: .78rem;
-  }
+  .section-kicker { color: var(--orange-dark); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .78rem; }
   section h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 10px 0 14px; }
-  .section-intro { max-width: 760px; color: var(--steel); margin-bottom: 40px; font-size: 1.05rem; }
+  .section-intro { max-width: 780px; color: var(--steel); margin-bottom: 40px; font-size: 1.05rem; }
+  .alt { background: var(--white); }
+  .dark { background: var(--navy); color: #C9D3DD; }
+  .dark h2, .dark h3 { color: var(--white); }
+  .dark .section-kicker { color: var(--orange); }
+  .dark .section-intro { color: #C9D3DD; }
 
+  /* ---------- Threats ---------- */
+  .threats { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+  .threat { border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 6px; padding: 22px; background: rgba(0,0,0,.12); }
+  .threat h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .threat p { font-size: .93rem; }
+
+  /* ---------- Cards ---------- */
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-  .card {
-    background: var(--white); border-radius: 8px; padding: 26px;
-    border-top: 4px solid var(--orange);
-    box-shadow: 0 1px 4px rgba(27,42,65,.08);
-  }
-  .card.blue { border-top-color: var(--navy); }
-  .card.wide {
-    grid-column: 1 / -1;
-    background: var(--navy); border-top-color: var(--orange);
-  }
-  .card.wide h3 { color: var(--white); font-size: 1.2rem; }
-  .card.wide p { color: #C9D3DD; font-size: 1rem; max-width: 880px; }
+  .card { background: var(--white); border-radius: 8px; padding: 26px; border-top: 4px solid var(--orange); box-shadow: 0 1px 4px rgba(27,42,65,.08); }
+  .card .tag { display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--steel-light); margin-bottom: 8px; }
   .card h3 { font-size: 1.08rem; margin-bottom: 10px; }
   .card p { font-size: .95rem; color: var(--steel); }
+  .card.wide { grid-column: 1 / -1; background: var(--navy); }
+  .card.wide h3 { color: var(--white); font-size: 1.2rem; }
+  .card.wide p { color: #C9D3DD; font-size: 1rem; max-width: 880px; }
+  .card.wide .tag { color: var(--orange); }
 
-  .alt { background: var(--white); }
+  /* ---------- Foundations ---------- */
+  .found { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 1px solid #DDE3E9; }
+  .found div { padding: 22px 22px 22px 0; border-bottom: 1px solid #DDE3E9; }
+  .found h3 { font-size: 1rem; margin-bottom: 6px; }
+  .found p { font-size: .92rem; color: var(--steel); }
 
-  /* ---------- Why construction ---------- */
-  .why { background: var(--navy); color: #C9D3DD; }
-  .why h2, .why h3 { color: var(--white); }
-  .why .section-kicker { color: var(--orange); }
+  /* ---------- Why ---------- */
   .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
   .why-grid p { margin-bottom: 16px; }
-  .why ul { list-style: none; margin-top: 4px; }
-  .why li { padding: 10px 0 10px 30px; position: relative; border-bottom: 1px solid #2E4158; }
-  .why li::before { content: "▸"; color: var(--orange); position: absolute; left: 4px; font-weight: 700; }
-  @media (max-width: 820px) { .why-grid { grid-template-columns: 1fr; } }
+  .dark ul.ticks { list-style: none; margin-top: 4px; }
+  .dark ul.ticks li { padding: 10px 0 10px 30px; position: relative; border-bottom: 1px solid var(--line); }
+  .dark ul.ticks li::before { content: "▸"; color: var(--orange); position: absolute; left: 4px; font-weight: 700; }
+  @media (max-width: 860px) { .why-grid { grid-template-columns: 1fr; } }
 
   /* ---------- Process ---------- */
   .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; counter-reset: step; }
   .step { background: var(--white); border-radius: 8px; padding: 24px; box-shadow: 0 1px 4px rgba(27,42,65,.08); }
-  .step::before {
-    counter-increment: step; content: counter(step, decimal-leading-zero);
-    display: block; font-size: 1.6rem; font-weight: 800; color: var(--orange); margin-bottom: 8px;
-  }
+  .step::before { counter-increment: step; content: counter(step, decimal-leading-zero); display: block; font-size: 1.6rem; font-weight: 800; color: var(--orange); margin-bottom: 8px; }
   .step h3 { font-size: 1.02rem; margin-bottom: 8px; }
   .step p { font-size: .92rem; color: var(--steel); }
 
   /* ---------- About / Contact ---------- */
   .about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 48px; align-items: start; }
   .about-grid p { margin-bottom: 16px; color: var(--steel); }
-  .about-aside { background: var(--white); border-left: 4px solid var(--orange); border-radius: 6px; padding: 24px; }
+  .about-aside { background: var(--bg); border-left: 4px solid var(--orange); border-radius: 6px; padding: 24px; }
   .about-aside h3 { font-size: 1rem; margin-bottom: 10px; }
   .about-aside ul { list-style: none; }
   .about-aside li { padding: 6px 0; font-size: .93rem; color: var(--steel); }
-  @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
 
-  .contact { background: linear-gradient(160deg, var(--navy), #2C4258); color: #C9D3DD; text-align: center; }
+  .contact { background: radial-gradient(ellipse at 50% 0%, #24384F 0%, var(--ink) 70%); color: #C9D3DD; text-align: center; }
   .contact h2 { color: var(--white); }
-  .contact p { max-width: 620px; margin: 0 auto 30px; }
+  .contact p { max-width: 640px; margin: 0 auto 30px; }
+  .contact .section-kicker { color: var(--orange); }
 
-  footer { background: #12141B; color: #7C8794; font-size: .85rem; padding: 26px 24px; }
+  footer { background: #0A1019; color: #7C8794; font-size: .85rem; padding: 26px 24px; }
   footer .inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
   footer a { color: #A6B2BF; text-decoration: none; }
 </style>
@@ -163,17 +154,16 @@
       </svg>
       <span class="brand-text">
         <span class="brand-name"><span class="rz">RZ</span>SYSTEMS</span>
-        <span class="brand-tag">Systems &amp; Security Consulting</span>
+        <span class="brand-tag">Cybersecurity for Construction</span>
       </span>
     </a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="#security">Security</a></li>
-        <li><a href="#systems">Systems</a></li>
-        <li><a href="#why">Why Construction</a></li>
+        <li><a href="#threats">Threats</a></li>
+        <li><a href="#services">Services</a></li>
         <li><a href="#process">How It Works</a></li>
         <li><a href="#about">About</a></li>
-        <li><a class="nav-cta" href="#contact">Get in Touch</a></li>
+        <li><a class="nav-cta" href="#contact">Free Security Review</a></li>
       </ul>
     </nav>
   </div>
@@ -184,97 +174,146 @@
   <!-- ================= HERO ================= -->
   <div class="hero">
     <div class="hero-inner">
-      <p class="kicker">Built for Builders</p>
-      <h1>Technology that works as hard as your crews.</h1>
-      <p class="lede">RZSystems helps small and mid-sized construction companies run reliable, secure technology — from the front office to the jobsite. One consultant who knows construction, speaks plainly, and handles both your systems and your security.</p>
-      <a class="btn btn-primary" href="#contact">Book a Free Consultation</a>
-      <a class="btn btn-ghost" href="#security">See What We Do</a>
+      <div>
+        <p class="kicker">Cybersecurity for Contractors</p>
+        <h1>Stop the wire fraud and ransomware that shut down jobs.</h1>
+        <p class="lede">RZSystems gives small and mid-sized construction companies a real security program, built on the CIS Critical Security Controls and sized for a business without a security team. Plain English, practical fixes, and one person accountable for keeping you protected.</p>
+        <a class="btn btn-primary" href="#contact">Book a Free Security Review</a>
+        <a class="btn btn-ghost" href="#services">See Our Services</a>
+      </div>
+      <aside class="hero-panel" aria-label="What we defend against">
+        <h3>What we stop</h3>
+        <ul>
+          <li>Spoofed vendor invoices and changed bank details</li>
+          <li>Ransomware that locks up estimating and accounting</li>
+          <li>Hijacked email accounts sending fraud to your customers</li>
+          <li>Lost or unmanaged jobsite laptops and tablets</li>
+          <li>Failed cyber insurance questionnaires</li>
+        </ul>
+      </aside>
     </div>
   </div>
 
-  <!-- ================= SECURITY ================= -->
-  <section id="security">
+  <!-- ================= THREATS ================= -->
+  <section id="threats" class="dark">
+    <div class="inner">
+      <p class="section-kicker">Why Contractors Are Targets</p>
+      <h2>Big payments, many vendors, and nobody watching the door.</h2>
+      <p class="section-intro">Construction companies move large sums to subcontractors and suppliers, work out of trucks and trailers, and rarely have anyone whose job is security. Attackers know it. These are the attacks we see most often, and the ones our work is built to stop.</p>
+      <div class="threats">
+        <div class="threat">
+          <h3>Payment &amp; Invoice Fraud</h3>
+          <p>A "supplier" emails new bank details right before a draw. The money is gone before anyone calls to check.</p>
+        </div>
+        <div class="threat">
+          <h3>Email Account Takeover</h3>
+          <p>One phished password gives an attacker your PM's inbox, your bid history, and a trusted address to defraud your customers from.</p>
+        </div>
+        <div class="threat">
+          <h3>Ransomware</h3>
+          <p>Encrypted file shares and ERP data stop payroll, billing, and estimating, often for weeks, unless backups were tested and isolated.</p>
+        </div>
+        <div class="threat">
+          <h3>Exposed Jobsite Tech</h3>
+          <p>Trailer routers, cameras, and shared tablets with default passwords and no updates are an easy way into the office network.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services">
     <div class="inner">
       <p class="section-kicker">Security Services</p>
-      <h2>Practical security, built on the Center for Internet Security Controls.</h2>
-      <p class="section-intro">Contractors are prime targets for wire fraud, ransomware, and payment scams — and most don't have a security team. RZSystems brings enterprise-grade discipline scaled to your size, following the Center for Internet Security (CIS) Critical Security Controls: the industry-standard framework that prioritizes the defenses that stop real attacks first.</p>
+      <h2>A complete security program, built on the CIS Controls.</h2>
+      <p class="section-intro">The Center for Internet Security (CIS) Critical Security Controls are the industry-standard checklist of defenses that stop real attacks first. We start with the essentials every company needs, then build up as your risk and budget allow.</p>
       <div class="cards">
         <div class="card">
-          <h3>Asset Tracking &amp; Inventory</h3>
-          <p>You can't protect what you don't know you have. We build and maintain a live inventory of every laptop, phone, tablet, server, and jobsite device — plus the software running on them — so nothing falls through the cracks.</p>
+          <span class="tag">Assess</span>
+          <h3>Security Assessment &amp; Roadmap</h3>
+          <p>A CIS-based review of your people, devices, accounts, and network, delivered as a ranked list of fixes with rough costs. You know exactly where you stand and what to do first.</p>
         </div>
         <div class="card">
-          <h3>Vulnerability Scanning &amp; Detection</h3>
-          <p>Regular automated scans find unpatched software, misconfigurations, and exposed services before attackers do. You get a plain-English report and a prioritized fix list — not a 200-page PDF nobody reads.</p>
+          <span class="tag">Protect</span>
+          <h3>Email &amp; Account Security</h3>
+          <p>Multi-factor sign-in everywhere, hardened Google Workspace or Microsoft 365 settings, and email authentication (SPF, DKIM, DMARC) so nobody can impersonate your domain.</p>
         </div>
         <div class="card">
-          <h3>Security Awareness Training</h3>
-          <p>Your people are your first line of defense. Short, practical training and simulated phishing keep office staff and project managers sharp against the fraud schemes that target contractors — fake invoices, spoofed vendors, and wire transfer scams.</p>
+          <span class="tag">Protect</span>
+          <h3>Payment Fraud Controls</h3>
+          <p>Simple, enforced procedures for bank-detail changes and wire approvals, backed by technical controls, so one convincing email can't move your money.</p>
         </div>
         <div class="card">
-          <h3>Firewall &amp; Intrusion Prevention</h3>
-          <p>Properly configured firewalls and IPS at the office and on jobsites, with sensible rules, logging, and monitoring — so threats get blocked at the perimeter instead of discovered after the damage is done.</p>
+          <span class="tag">Identify</span>
+          <h3>Asset Inventory</h3>
+          <p>A live list of every laptop, phone, tablet, server, and jobsite device, plus the software on each. You can't protect what you don't know you have.</p>
         </div>
         <div class="card">
-          <h3>Ransomware &amp; Fraud Resilience</h3>
-          <p>We've seen what takes contractors down, and we build systems that survive it: tested backups you can actually restore from, phishing training that hardens your people against fraud, and disciplined basic patching that closes the doors ransomware walks through.</p>
+          <span class="tag">Detect</span>
+          <h3>Vulnerability Scanning</h3>
+          <p>Regular automated scans find missing patches, weak configurations, and exposed services before attackers do. You get a short plain-English report, not a 200-page PDF.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= SYSTEMS ================= -->
-  <section id="systems" class="alt">
-    <div class="inner">
-      <p class="section-kicker">Systems Services</p>
-      <h2>The day-to-day technology your business runs on.</h2>
-      <p class="section-intro">Beyond security, RZSystems designs, deploys, and maintains the core systems a construction company depends on — so your office runs smoothly and your field crews stay connected.</p>
-      <div class="cards">
-        <div class="card blue">
-          <h3>VOIP &amp; Telephony</h3>
-          <p>Modern phone systems that follow your people from the office to the truck to the trailer — with auto-attendants, ring groups, and call routing that fits how a contractor actually operates.</p>
+        <div class="card">
+          <span class="tag">Protect</span>
+          <h3>Firewall &amp; Network Defense</h3>
+          <p>Properly configured firewalls and intrusion prevention at the office and on jobsites, with segmented networks so a compromised camera can't reach accounting.</p>
         </div>
-        <div class="card blue">
-          <h3>Networking &amp; Wireless</h3>
-          <p>Reliable wired and wireless networks for offices, shops, and jobsite trailers. Clean cabling, proper segmentation, and Wi-Fi that reaches where your people actually work.</p>
+        <div class="card">
+          <span class="tag">Train</span>
+          <h3>Security Awareness &amp; Phishing Tests</h3>
+          <p>Short, practical training and simulated phishing that keep office staff and project managers sharp against the fake-invoice and spoofed-vendor schemes aimed at contractors.</p>
         </div>
-        <div class="card blue">
-          <h3>Google Workspace</h3>
-          <p>Setup, configuration, and ongoing administration of Gmail, Drive, Calendar, and shared drives — with sane permissions, retention, and security defaults so collaboration is easy and data stays protected.</p>
+        <div class="card">
+          <span class="tag">Recover</span>
+          <h3>Backup &amp; Ransomware Recovery</h3>
+          <p>Isolated backups that are tested on a schedule, plus a written incident response plan, so a bad day costs hours instead of weeks.</p>
         </div>
-        <div class="card blue">
-          <h3>Fleet Management Automation</h3>
-          <p>Connect your trucks and equipment data to the rest of your business. Automate the flow from telematics and fleet platforms into maintenance schedules, cost reports, and your accounting system.</p>
-        </div>
-        <div class="card blue">
-          <h3>ERP Automation</h3>
-          <p>Get more out of your construction ERP. We automate data entry, build integrations with third-party tools, and eliminate the duplicate keying that wastes hours and breeds errors between the field and accounting.</p>
+        <div class="card">
+          <span class="tag">Comply</span>
+          <h3>Cyber Insurance Readiness</h3>
+          <p>We help you answer insurer questionnaires honestly and put the required controls in place, which can mean better coverage and fewer surprises at renewal.</p>
         </div>
         <div class="card wide">
-          <h3>Virtual CTO</h3>
-          <p>Get executive-level technology leadership without the executive-level payroll. As your virtual CTO, RZSystems manages all of your systems and acts as your single point of coordination with the experts your business relies on — accounting, insurance, fleet management, ERP, and materials and inventory. You get one accountable partner who owns the technology picture end to end, translates between vendors, and makes sure every system pulls in the same direction.</p>
+          <span class="tag">Lead</span>
+          <h3>Virtual CISO</h3>
+          <p>Security leadership without a full-time salary. As your virtual Chief Information Security Officer, RZSystems owns your security program end to end: setting priorities, tracking progress against the CIS Controls, reviewing vendors, answering to your insurer and bank, and reporting to ownership in plain terms on where you stand.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= WHY CONSTRUCTION ================= -->
-  <section id="why" class="why">
+  <!-- ================= FOUNDATIONS ================= -->
+  <section id="foundations" class="alt">
     <div class="inner">
-      <p class="section-kicker">Why Construction</p>
-      <h2>A consultant who's actually worked inside a construction company.</h2>
+      <p class="section-kicker">Secure Foundations</p>
+      <h2>Security that reaches the systems you actually run.</h2>
+      <p class="section-intro">Security fails when it stops at the edge of the IT closet. Because we know construction systems from the inside, we secure the places where contractor data really lives.</p>
+      <div class="found">
+        <div><h3>Construction ERP</h3><p>Tight user roles, audit trails, and safe integrations for the accounting system that pays everyone.</p></div>
+        <div><h3>Google Workspace &amp; Microsoft 365</h3><p>Sharing, retention, and admin settings locked down without getting in the way of collaboration.</p></div>
+        <div><h3>Fleet &amp; Telematics</h3><p>Vendor access and API keys for fleet platforms reviewed and controlled.</p></div>
+        <div><h3>Phones &amp; VOIP</h3><p>Protection against call fraud and spoofed caller ID on the systems your crews call in on.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY ================= -->
+  <section id="why" class="dark">
+    <div class="inner">
+      <p class="section-kicker">Why RZSystems</p>
+      <h2>A security consultant who has worked inside a construction company.</h2>
       <div class="why-grid">
         <div>
-          <p>Most IT consultants treat a construction company like any other office. It isn't. Your business runs across jobsites, trailers, shops, and trucks. Your data lives in an ERP that accounting depends on, telematics platforms tracking your fleet, and project files your field crews need at 6 a.m.</p>
-          <p>RZSystems was built on years of hands-on IT leadership inside the construction industry — running networks, ERP integrations, Google Workspace, and security for a working contractor. We know the software, the workflows, and the pressure of month-end close and Monday-morning mobilization.</p>
+          <p>Most security firms treat a contractor like any other office. It isn't. Your business runs across jobsites, trailers, shops, and trucks, and your money moves through draws, retainage, and subcontractor payments that fraudsters study closely.</p>
+          <p>RZSystems was built on years of hands-on technology leadership inside the construction industry. We know the software, the workflows, and the pressure of month-end close, so our security fits how you actually work.</p>
         </div>
         <div>
           <h3 style="margin-bottom:8px;">What that means for you</h3>
-          <ul>
-            <li>No translation layer — we already speak ERP, telematics, and jobsite.</li>
-            <li>Solutions sized for a small business budget, not an enterprise one.</li>
-            <li>Security priorities driven by real contractor threats: wire fraud, invoice scams, ransomware.</li>
-            <li>One point of contact for systems and security — no finger-pointing between vendors.</li>
+          <ul class="ticks">
+            <li>Priorities driven by real contractor threats, not generic checklists.</li>
+            <li>Controls sized for a small business budget, not an enterprise one.</li>
+            <li>No translation layer. We already speak ERP, telematics, and jobsite.</li>
+            <li>One accountable partner for your security program.</li>
           </ul>
         </div>
       </div>
@@ -285,23 +324,23 @@
   <section id="process">
     <div class="inner">
       <p class="section-kicker">How It Works</p>
-      <h2>A simple, low-pressure engagement.</h2>
+      <h2>A straightforward path to being secure.</h2>
       <div class="steps">
         <div class="step">
           <h3>Assess</h3>
-          <p>A short, free conversation followed by a review of your current systems, network, and security posture. No jargon, no scare tactics.</p>
+          <p>A free conversation, then a CIS-based review of your accounts, devices, network, and payment processes. No jargon and no scare tactics.</p>
         </div>
         <div class="step">
           <h3>Prioritize</h3>
-          <p>You get a clear, ranked roadmap: what's urgent, what can wait, and what each item roughly costs — so you decide with full information.</p>
+          <p>A ranked roadmap of what's urgent, what can wait, and what each item roughly costs, so you decide with full information.</p>
         </div>
         <div class="step">
-          <h3>Implement</h3>
-          <p>We do the work in planned phases that don't disrupt your operations — nights, weekends, and slow seasons when it matters.</p>
+          <h3>Harden</h3>
+          <p>We put the controls in place in planned phases that don't disrupt operations, working nights, weekends, and slow seasons when it matters.</p>
         </div>
         <div class="step">
-          <h3>Maintain</h3>
-          <p>Ongoing monitoring, patching, scanning, and support at a predictable monthly rate — or hand-off documentation if you'd rather run it yourself.</p>
+          <h3>Monitor</h3>
+          <p>Ongoing scanning, patch oversight, phishing tests, and quarterly reporting at a predictable monthly rate.</p>
         </div>
       </div>
     </div>
@@ -314,19 +353,19 @@
       <h2>About RZSystems</h2>
       <div class="about-grid">
         <div>
-          <p>RZSystems is the consulting practice of Ray Zupancic, a technology leader whose experience ranges from construction to banking. Over his career Ray has worked as a network engineer, data scientist, and programmer, and has led technology at the top as an executive manager and CTO — a rare combination of hands-on depth and executive perspective.</p>
-          <p>That range matters: he can crawl under the desk to fix the firewall, build the automation that connects your field data to accounting, and sit across from your banker or insurance broker as a peer. His recent focus is technology strategy in the construction industry — network and firewall management, Google Workspace administration, VOIP, ERP integration, and the automations that connect field operations to the back office.</p>
-          <p>The practice exists for one reason: small and mid-sized contractors deserve the same quality of systems and security thinking that large general contractors get — without hiring a full-time IT department to get it.</p>
+          <p>RZSystems is the security consulting practice of Ray Zupancic, a technology leader whose experience ranges from construction to banking. Over his career Ray has worked as a network engineer, data scientist, and programmer, and has led technology at the top as an executive manager and CTO.</p>
+          <p>That range matters for security. He can configure the firewall himself, trace how your ERP and fleet data actually flow, and sit across from your banker or insurance broker as a peer. His recent focus is security in the construction industry: network and firewall defense, Google Workspace hardening, vulnerability management, and protecting the payment processes contractors depend on.</p>
+          <p>The practice exists for one reason: small and mid-sized contractors deserve the same quality of security thinking that large general contractors get, without hiring a full-time security team to get it.</p>
         </div>
         <div class="about-aside">
           <h3>At a glance</h3>
           <ul>
+            <li>▸ Center for Internet Security (CIS) Controls–based approach</li>
             <li>▸ Experience from construction to banking</li>
             <li>▸ Network engineer, data scientist &amp; programmer by trade</li>
             <li>▸ Executive manager &amp; CTO by role</li>
-            <li>▸ Center for Internet Security (CIS) Controls–based approach</li>
-            <li>▸ Systems, security &amp; virtual CTO under one roof</li>
-            <li>▸ Sized and priced for small business</li>
+            <li>▸ Virtual CISO services for small business</li>
+            <li>▸ Sized and priced for contractors</li>
           </ul>
         </div>
       </div>
@@ -336,10 +375,10 @@
   <!-- ================= CONTACT ================= -->
   <section id="contact" class="contact">
     <div class="inner">
-      <p class="section-kicker" style="color:var(--orange)">Get in Touch</p>
-      <h2>Let's talk about your systems.</h2>
-      <p>The first conversation is free — a straightforward look at where you stand and what would make the biggest difference. No obligation, no hard sell.</p>
-      <a class="btn btn-primary" href="mailto:ray@rzsystems.com?subject=Consultation%20Request">Email ray@rzsystems.com</a>
+      <p class="section-kicker">Free Security Review</p>
+      <h2>Find out where you're exposed before an attacker does.</h2>
+      <p>The first conversation is free: a straightforward look at your biggest risks and the few changes that would protect you most. No obligation and no hard sell.</p>
+      <a class="btn btn-primary" href="mailto:ray@rzsystems.com?subject=Security%20Review%20Request">Email ray@rzsystems.com</a>
     </div>
   </section>
 
@@ -347,7 +386,7 @@
 
 <footer>
   <div class="inner">
-    <span>© 2026 RZSystems — Systems &amp; Security Consulting</span>
+    <span>© 2026 RZSystems · Cybersecurity for Construction</span>
     <span><a href="#top">Back to top ↑</a></span>
   </div>
 </footer>
