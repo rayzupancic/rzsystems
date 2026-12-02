@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RZSystems — Cybersecurity Consulting for Construction Companies</title>
-<meta name="description" content="RZSystems protects small and mid-sized construction companies from wire fraud, ransomware, and email compromise with practical security built on the CIS Critical Security Controls.">
+<meta name="description" content="RZSystems protects small and mid-sized construction companies from wire fraud, ransomware, and email compromise. Led by a CISSP, CISM, and CISA with banking and mortgage security experience, using Tenable vulnerability management and the CIS Controls.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
   :root {
@@ -63,6 +63,17 @@
   .btn-primary:hover { background: var(--orange-dark); }
   .btn-ghost { border: 2px solid var(--steel-light); color: var(--white); margin-left: 12px; }
   .btn-ghost:hover { border-color: var(--white); }
+  .creds { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .creds span { border: 1px solid var(--line); background: rgba(255,255,255,.05); color: #E4EAF0; font-size: .8rem; font-weight: 700; letter-spacing: .08em; padding: 6px 12px; border-radius: 4px; }
+  .creds span b { color: var(--orange); }
+  .vuln { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start; }
+  .vuln p { margin-bottom: 16px; }
+  .rating { list-style: none; }
+  .rating li { display: flex; gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .94rem; }
+  .rating .sev { flex: 0 0 82px; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 3px 0; text-align: center; border-radius: 3px; color: #fff; }
+  .sev.c { background: #B3261E; } .sev.h { background: #D4550E; } .sev.m { background: #A07A10; } .sev.l { background: #3E6A8A; }
+  .dark a { color: var(--orange); }
+  @media (max-width: 860px) { .vuln { grid-template-columns: 1fr; } }
   .hero-panel { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 10px; padding: 26px; }
   .hero-panel h3 { color: var(--white); font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 14px; }
   .hero-panel ul { list-style: none; }
@@ -161,6 +172,7 @@
       <ul>
         <li><a href="#threats">Threats</a></li>
         <li><a href="#services">Services</a></li>
+        <li><a href="#vulnerability">Scanning</a></li>
         <li><a href="#process">How It Works</a></li>
         <li><a href="#about">About</a></li>
         <li><a class="nav-cta" href="#contact">Free Security Review</a></li>
@@ -180,6 +192,9 @@
         <p class="lede">RZSystems gives small and mid-sized construction companies a real security program, built on the CIS Critical Security Controls and sized for a business without a security team. Plain English, practical fixes, and one person accountable for keeping you protected.</p>
         <a class="btn btn-primary" href="#contact">Book a Free Security Review</a>
         <a class="btn btn-ghost" href="#services">See Our Services</a>
+        <div class="creds" aria-label="Credentials">
+          <span><b>CISSP</b></span><span><b>CISM</b></span><span><b>CISA</b></span><span>Master's, Information Security</span>
+        </div>
       </div>
       <aside class="hero-panel" aria-label="What we defend against">
         <h3>What we stop</h3>
@@ -250,8 +265,8 @@
         </div>
         <div class="card">
           <span class="tag">Detect</span>
-          <h3>Vulnerability Scanning</h3>
-          <p>Regular automated scans find missing patches, weak configurations, and exposed services before attackers do. You get a short plain-English report, not a 200-page PDF.</p>
+          <h3>Vulnerability Scanning &amp; Rating</h3>
+          <p>Continuous Tenable scanning finds missing patches, weak configurations, and exposed services, then rates each one by real-world risk so you fix what matters first. <a href="#vulnerability">More below.</a></p>
         </div>
         <div class="card">
           <span class="tag">Protect</span>
@@ -282,6 +297,30 @@
     </div>
   </section>
 
+  <!-- ================= VULNERABILITY MANAGEMENT ================= -->
+  <section id="vulnerability" class="dark">
+    <div class="inner">
+      <p class="section-kicker">Vulnerability Management</p>
+      <h2>Find every weakness. Rate it. Fix the dangerous ones first.</h2>
+      <div class="vuln">
+        <div>
+          <p>Vulnerability scanning, assessment, and risk rating are at the core of what we do. Using Tenable's vulnerability management tools, we scan your servers, laptops, firewalls, cloud accounts, and jobsite equipment on a schedule, from inside the network and from the internet.</p>
+          <p>Raw scan output can list thousands of findings. We assess each one against your actual environment, rate it by severity and by how likely it is to be exploited, and turn the result into a short, ranked fix list your team or ours can work through.</p>
+          <p>Every cycle shows the trend: what was found, what was fixed, and how your risk is moving. That's the evidence your insurer, your bank, and your owners want to see.</p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:8px;">How findings are rated</h3>
+          <ul class="rating">
+            <li><span class="sev c">Critical</span><span>Actively exploited or exposed to the internet. Fixed within days.</span></li>
+            <li><span class="sev h">High</span><span>Serious and reachable. Scheduled into the next patch cycle.</span></li>
+            <li><span class="sev m">Medium</span><span>Real but harder to exploit. Planned and tracked.</span></li>
+            <li><span class="sev l">Low</span><span>Hygiene items. Cleaned up during routine maintenance.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= FOUNDATIONS ================= -->
   <section id="foundations" class="alt">
     <div class="inner">
@@ -305,7 +344,7 @@
       <div class="why-grid">
         <div>
           <p>Most security firms treat a contractor like any other office. It isn't. Your business runs across jobsites, trailers, shops, and trucks, and your money moves through draws, retainage, and subcontractor payments that fraudsters study closely.</p>
-          <p>RZSystems was built on years of hands-on technology leadership inside the construction industry. We know the software, the workflows, and the pressure of month-end close, so our security fits how you actually work.</p>
+          <p>RZSystems pairs bank-grade security discipline, earned protecting banks and mortgage institutions, with years of hands-on technology leadership inside the construction industry. We know the auditors' standards and we know month-end close, so our security is rigorous and still fits how you actually work.</p>
         </div>
         <div>
           <h3 style="margin-bottom:8px;">What that means for you</h3>
@@ -353,15 +392,18 @@
       <h2>About RZSystems</h2>
       <div class="about-grid">
         <div>
-          <p>RZSystems is the security consulting practice of Ray Zupancic, a technology leader whose experience ranges from construction to banking. Over his career Ray has worked as a network engineer, data scientist, and programmer, and has led technology at the top as an executive manager and CTO.</p>
-          <p>That range matters for security. He can configure the firewall himself, trace how your ERP and fleet data actually flow, and sit across from your banker or insurance broker as a peer. His recent focus is security in the construction industry: network and firewall defense, Google Workspace hardening, vulnerability management, and protecting the payment processes contractors depend on.</p>
+          <p>RZSystems is the security consulting practice of Ray Zupancic, CISSP, CISM, CISA, who holds a Master's degree in Information Security. Ray has extensive experience in financial-sector security, protecting banks and mortgage institutions where audits are constant and the standards are strict. Over his career he has also worked as a network engineer, data scientist, and programmer, and has led technology as an executive manager and CTO.</p>
+          <p>That range matters for security. He can configure the firewall himself, trace how your ERP and fleet data actually flow, and sit across from your banker or insurance broker as a peer. His recent focus is bringing that financial-sector rigor to the construction industry: vulnerability scanning and risk rating with Tenable, network and firewall defense, Google Workspace hardening, and protecting the payment processes contractors depend on.</p>
           <p>The practice exists for one reason: small and mid-sized contractors deserve the same quality of security thinking that large general contractors get, without hiring a full-time security team to get it.</p>
         </div>
         <div class="about-aside">
           <h3>At a glance</h3>
           <ul>
+            <li>▸ CISSP, CISM &amp; CISA certified</li>
+            <li>▸ Master's degree in Information Security</li>
+            <li>▸ Security for banks &amp; mortgage institutions</li>
+            <li>▸ Tenable vulnerability scanning &amp; risk rating</li>
             <li>▸ Center for Internet Security (CIS) Controls–based approach</li>
-            <li>▸ Experience from construction to banking</li>
             <li>▸ Network engineer, data scientist &amp; programmer by trade</li>
             <li>▸ Executive manager &amp; CTO by role</li>
             <li>▸ Virtual CISO services for small business</li>
