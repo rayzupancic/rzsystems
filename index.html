@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RZSystems — Systems &amp; Security Consulting for Construction Companies</title>
+<meta name="description" content="RZSystems helps small and mid-sized construction companies run reliable, secure technology — CIS-based security, networking, VOIP, Google Workspace, fleet and ERP automation.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  :root {
+    --navy: #1B2A41;
+    --navy-deep: #12203350;
+    --steel: #3E4A56;
+    --steel-light: #8A97A5;
+    --orange: #F26A1B;
+    --orange-dark: #D4550E;
+    --bg: #F5F7F9;
+    --white: #FFFFFF;
+    --text: #2A333C;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.65;
+  }
+  h1, h2, h3 { line-height: 1.2; color: var(--navy); }
+  a { color: var(--orange-dark); }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand svg { height: 44px; width: auto; display: block; }
+  .brand-text { display: flex; flex-direction: column; }
+  .brand-name { font-size: 1.25rem; font-weight: 800; letter-spacing: .02em; color: var(--white); }
+  .brand-name .rz { color: var(--orange); }
+  .brand-tag { font-size: .62rem; letter-spacing: .22em; color: var(--steel-light); text-transform: uppercase; }
+  nav ul { display: flex; gap: 22px; list-style: none; }
+  nav a { color: #D7DEE6; text-decoration: none; font-size: .92rem; font-weight: 600; }
+  nav a:hover { color: var(--orange); }
+  .nav-cta {
+    background: var(--orange); color: var(--white) !important;
+    padding: 8px 16px; border-radius: 4px;
+  }
+  .nav-cta:hover { background: var(--orange-dark); color: var(--white) !important; }
+  @media (max-width: 820px) { nav ul { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, #24384F 60%, #2C4258 100%);
+    color: var(--white); padding: 88px 24px 96px;
+    position: relative; overflow: hidden;
+  }
+  .hero::after { /* subtle hex pattern */
+    content: ""; position: absolute; inset: 0; opacity: .06; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpolygon points='28,0 56,17 56,50 28,67 0,50 0,17' fill='none' stroke='white' stroke-width='2'/%3E%3Cpolygon points='28,66 56,83 56,116 28,133 0,116 0,83' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E");
+    background-size: 56px 100px;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero .kicker {
+    color: var(--orange); font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; font-size: .8rem;
+  }
+  .hero h1 { color: var(--white); font-size: clamp(1.9rem, 4.5vw, 3.1rem); margin: 14px 0 20px; max-width: 780px; }
+  .hero p.lede { font-size: 1.15rem; color: #C9D3DD; max-width: 680px; margin-bottom: 34px; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 700; border-radius: 4px;
+    padding: 14px 26px; font-size: 1rem;
+  }
+  .btn-primary { background: var(--orange); color: var(--white); }
+  .btn-primary:hover { background: var(--orange-dark); }
+  .btn-ghost { border: 2px solid var(--steel-light); color: var(--white); margin-left: 12px; }
+  .btn-ghost:hover { border-color: var(--white); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 72px 24px; }
+  .inner { max-width: 1100px; margin: 0 auto; }
+  .section-kicker {
+    color: var(--orange-dark); font-weight: 700; letter-spacing: .16em;
+    text-transform: uppercase; font-size: .78rem;
+  }
+  section h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 10px 0 14px; }
+  .section-intro { max-width: 760px; color: var(--steel); margin-bottom: 40px; font-size: 1.05rem; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--white); border-radius: 8px; padding: 26px;
+    border-top: 4px solid var(--orange);
+    box-shadow: 0 1px 4px rgba(27,42,65,.08);
+  }
+  .card.blue { border-top-color: var(--navy); }
+  .card.wide {
+    grid-column: 1 / -1;
+    background: var(--navy); border-top-color: var(--orange);
+  }
+  .card.wide h3 { color: var(--white); font-size: 1.2rem; }
+  .card.wide p { color: #C9D3DD; font-size: 1rem; max-width: 880px; }
+  .card h3 { font-size: 1.08rem; margin-bottom: 10px; }
+  .card p { font-size: .95rem; color: var(--steel); }
+
+  .alt { background: var(--white); }
+
+  /* ---------- Why construction ---------- */
+  .why { background: var(--navy); color: #C9D3DD; }
+  .why h2, .why h3 { color: var(--white); }
+  .why .section-kicker { color: var(--orange); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .why-grid p { margin-bottom: 16px; }
+  .why ul { list-style: none; margin-top: 4px; }
+  .why li { padding: 10px 0 10px 30px; position: relative; border-bottom: 1px solid #2E4158; }
+  .why li::before { content: "▸"; color: var(--orange); position: absolute; left: 4px; font-weight: 700; }
+  @media (max-width: 820px) { .why-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Process ---------- */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; counter-reset: step; }
+  .step { background: var(--white); border-radius: 8px; padding: 24px; box-shadow: 0 1px 4px rgba(27,42,65,.08); }
+  .step::before {
+    counter-increment: step; content: counter(step, decimal-leading-zero);
+    display: block; font-size: 1.6rem; font-weight: 800; color: var(--orange); margin-bottom: 8px;
+  }
+  .step h3 { font-size: 1.02rem; margin-bottom: 8px; }
+  .step p { font-size: .92rem; color: var(--steel); }
+
+  /* ---------- About / Contact ---------- */
+  .about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 48px; align-items: start; }
+  .about-grid p { margin-bottom: 16px; color: var(--steel); }
+  .about-aside { background: var(--white); border-left: 4px solid var(--orange); border-radius: 6px; padding: 24px; }
+  .about-aside h3 { font-size: 1rem; margin-bottom: 10px; }
+  .about-aside ul { list-style: none; }
+  .about-aside li { padding: 6px 0; font-size: .93rem; color: var(--steel); }
+  @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; } }
+
+  .contact { background: linear-gradient(160deg, var(--navy), #2C4258); color: #C9D3DD; text-align: center; }
+  .contact h2 { color: var(--white); }
+  .contact p { max-width: 620px; margin: 0 auto 30px; }
+
+  footer { background: #12141B; color: #7C8794; font-size: .85rem; padding: 26px 24px; }
+  footer .inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  footer a { color: #A6B2BF; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="RZSystems home">
+      <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
+        <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#243A5A"/>
+        <polygon points="32,6 54.5,19 54.5,45 32,58 9.5,45 9.5,19" fill="none" stroke="#8A97A5" stroke-width="1.5"/>
+        <text x="20" y="41" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#FFFFFF" text-anchor="middle">R</text>
+        <text x="42" y="41" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#F26A1B" text-anchor="middle">Z</text>
+        <polyline points="22,48 32,52 42,48" fill="none" stroke="#F26A1B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name"><span class="rz">RZ</span>SYSTEMS</span>
+        <span class="brand-tag">Systems &amp; Security Consulting</span>
+      </span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#systems">Systems</a></li>
+        <li><a href="#why">Why Construction</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a class="nav-cta" href="#contact">Get in Touch</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="hero-inner">
+      <p class="kicker">Built for Builders</p>
+      <h1>Technology that works as hard as your crews.</h1>
+      <p class="lede">RZSystems helps small and mid-sized construction companies run reliable, secure technology — from the front office to the jobsite. One consultant who knows construction, speaks plainly, and handles both your systems and your security.</p>
+      <a class="btn btn-primary" href="#contact">Book a Free Consultation</a>
+      <a class="btn btn-ghost" href="#security">See What We Do</a>
+    </div>
+  </div>
+
+  <!-- ================= SECURITY ================= -->
+  <section id="security">
+    <div class="inner">
+      <p class="section-kicker">Security Services</p>
+      <h2>Practical security, built on the Center for Internet Security Controls.</h2>
+      <p class="section-intro">Contractors are prime targets for wire fraud, ransomware, and payment scams — and most don't have a security team. RZSystems brings enterprise-grade discipline scaled to your size, following the Center for Internet Security (CIS) Critical Security Controls: the industry-standard framework that prioritizes the defenses that stop real attacks first.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Asset Tracking &amp; Inventory</h3>
+          <p>You can't protect what you don't know you have. We build and maintain a live inventory of every laptop, phone, tablet, server, and jobsite device — plus the software running on them — so nothing falls through the cracks.</p>
+        </div>
+        <div class="card">
+          <h3>Vulnerability Scanning &amp; Detection</h3>
+          <p>Regular automated scans find unpatched software, misconfigurations, and exposed services before attackers do. You get a plain-English report and a prioritized fix list — not a 200-page PDF nobody reads.</p>
+        </div>
+        <div class="card">
+          <h3>Security Awareness Training</h3>
+          <p>Your people are your first line of defense. Short, practical training and simulated phishing keep office staff and project managers sharp against the fraud schemes that target contractors — fake invoices, spoofed vendors, and wire transfer scams.</p>
+        </div>
+        <div class="card">
+          <h3>Firewall &amp; Intrusion Prevention</h3>
+          <p>Properly configured firewalls and IPS at the office and on jobsites, with sensible rules, logging, and monitoring — so threats get blocked at the perimeter instead of discovered after the damage is done.</p>
+        </div>
+        <div class="card">
+          <h3>Ransomware &amp; Fraud Resilience</h3>
+          <p>We've seen what takes contractors down, and we build systems that survive it: tested backups you can actually restore from, phishing training that hardens your people against fraud, and disciplined basic patching that closes the doors ransomware walks through.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SYSTEMS ================= -->
+  <section id="systems" class="alt">
+    <div class="inner">
+      <p class="section-kicker">Systems Services</p>
+      <h2>The day-to-day technology your business runs on.</h2>
+      <p class="section-intro">Beyond security, RZSystems designs, deploys, and maintains the core systems a construction company depends on — so your office runs smoothly and your field crews stay connected.</p>
+      <div class="cards">
+        <div class="card blue">
+          <h3>VOIP &amp; Telephony</h3>
+          <p>Modern phone systems that follow your people from the office to the truck to the trailer — with auto-attendants, ring groups, and call routing that fits how a contractor actually operates.</p>
+        </div>
+        <div class="card blue">
+          <h3>Networking &amp; Wireless</h3>
+          <p>Reliable wired and wireless networks for offices, shops, and jobsite trailers. Clean cabling, proper segmentation, and Wi-Fi that reaches where your people actually work.</p>
+        </div>
+        <div class="card blue">
+          <h3>Google Workspace</h3>
+          <p>Setup, configuration, and ongoing administration of Gmail, Drive, Calendar, and shared drives — with sane permissions, retention, and security defaults so collaboration is easy and data stays protected.</p>
+        </div>
+        <div class="card blue">
+          <h3>Fleet Management Automation</h3>
+          <p>Connect your trucks and equipment data to the rest of your business. Automate the flow from telematics and fleet platforms into maintenance schedules, cost reports, and your accounting system.</p>
+        </div>
+        <div class="card blue">
+          <h3>ERP Automation</h3>
+          <p>Get more out of your construction ERP. We automate data entry, build integrations with third-party tools, and eliminate the duplicate keying that wastes hours and breeds errors between the field and accounting.</p>
+        </div>
+        <div class="card wide">
+          <h3>Virtual CTO</h3>
+          <p>Get executive-level technology leadership without the executive-level payroll. As your virtual CTO, RZSystems manages all of your systems and acts as your single point of coordination with the experts your business relies on — accounting, insurance, fleet management, ERP, and materials and inventory. You get one accountable partner who owns the technology picture end to end, translates between vendors, and makes sure every system pulls in the same direction.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY CONSTRUCTION ================= -->
+  <section id="why" class="why">
+    <div class="inner">
+      <p class="section-kicker">Why Construction</p>
+      <h2>A consultant who's actually worked inside a construction company.</h2>
+      <div class="why-grid">
+        <div>
+          <p>Most IT consultants treat a construction company like any other office. It isn't. Your business runs across jobsites, trailers, shops, and trucks. Your data lives in an ERP that accounting depends on, telematics platforms tracking your fleet, and project files your field crews need at 6 a.m.</p>
+          <p>RZSystems was built on years of hands-on IT leadership inside the construction industry — running networks, ERP integrations, Google Workspace, and security for a working contractor. We know the software, the workflows, and the pressure of month-end close and Monday-morning mobilization.</p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:8px;">What that means for you</h3>
+          <ul>
+            <li>No translation layer — we already speak ERP, telematics, and jobsite.</li>
+            <li>Solutions sized for a small business budget, not an enterprise one.</li>
+            <li>Security priorities driven by real contractor threats: wire fraud, invoice scams, ransomware.</li>
+            <li>One point of contact for systems and security — no finger-pointing between vendors.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section id="process">
+    <div class="inner">
+      <p class="section-kicker">How It Works</p>
+      <h2>A simple, low-pressure engagement.</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>Assess</h3>
+          <p>A short, free conversation followed by a review of your current systems, network, and security posture. No jargon, no scare tactics.</p>
+        </div>
+        <div class="step">
+          <h3>Prioritize</h3>
+          <p>You get a clear, ranked roadmap: what's urgent, what can wait, and what each item roughly costs — so you decide with full information.</p>
+        </div>
+        <div class="step">
+          <h3>Implement</h3>
+          <p>We do the work in planned phases that don't disrupt your operations — nights, weekends, and slow seasons when it matters.</p>
+        </div>
+        <div class="step">
+          <h3>Maintain</h3>
+          <p>Ongoing monitoring, patching, scanning, and support at a predictable monthly rate — or hand-off documentation if you'd rather run it yourself.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="alt">
+    <div class="inner">
+      <p class="section-kicker">About</p>
+      <h2>About RZSystems</h2>
+      <div class="about-grid">
+        <div>
+          <p>RZSystems is the consulting practice of Ray Zupancic, a technology leader whose experience ranges from construction to banking. Over his career Ray has worked as a network engineer, data scientist, and programmer, and has led technology at the top as an executive manager and CTO — a rare combination of hands-on depth and executive perspective.</p>
+          <p>That range matters: he can crawl under the desk to fix the firewall, build the automation that connects your field data to accounting, and sit across from your banker or insurance broker as a peer. His recent focus is technology strategy in the construction industry — network and firewall management, Google Workspace administration, VOIP, ERP integration, and the automations that connect field operations to the back office.</p>
+          <p>The practice exists for one reason: small and mid-sized contractors deserve the same quality of systems and security thinking that large general contractors get — without hiring a full-time IT department to get it.</p>
+        </div>
+        <div class="about-aside">
+          <h3>At a glance</h3>
+          <ul>
+            <li>▸ Experience from construction to banking</li>
+            <li>▸ Network engineer, data scientist &amp; programmer by trade</li>
+            <li>▸ Executive manager &amp; CTO by role</li>
+            <li>▸ Center for Internet Security (CIS) Controls–based approach</li>
+            <li>▸ Systems, security &amp; virtual CTO under one roof</li>
+            <li>▸ Sized and priced for small business</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="contact">
+    <div class="inner">
+      <p class="section-kicker" style="color:var(--orange)">Get in Touch</p>
+      <h2>Let's talk about your systems.</h2>
+      <p>The first conversation is free — a straightforward look at where you stand and what would make the biggest difference. No obligation, no hard sell.</p>
+      <a class="btn btn-primary" href="mailto:ray@rzsystems.com?subject=Consultation%20Request">Email ray@rzsystems.com</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <span>© 2026 RZSystems — Systems &amp; Security Consulting</span>
+    <span><a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
