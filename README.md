@@ -4,17 +4,18 @@ One-page static site for RZSystems — cybersecurity consulting for construction
 
 ## Files
 
-- `index.html` — the entire site (CSS embedded, logo inlined in the header)
-- `favicon.svg` — hex RZ mark, used as the favicon
-- `logo.svg` — full logo for light backgrounds (print, invoices, proposals)
-- `logo-dark.svg` — full logo for dark backgrounds
+- `public/index.html` — the entire site (CSS embedded, logo inlined in the header)
+- `public/favicon.svg` — hex RZ mark, used as the favicon
+- `public/logo.svg` — full logo for light backgrounds (print, invoices, proposals)
+- `public/logo-dark.svg` — full logo for dark backgrounds
+- `wrangler.jsonc` — Cloudflare Workers config; serves `public/` as static assets
 
-## Deploy (Cloudflare Pages + GitHub)
+## Deploy (Cloudflare Workers + GitHub)
 
-1. Push `main` to github.com/rayzupancic/rzsystems.
-2. In Cloudflare: Workers & Pages → Create → Pages → Connect to Git → pick the repo.
-3. Build settings: framework preset **None**, build command blank, output directory `/`.
-4. Add the custom domain `rzsystems.com` under the project's Custom Domains tab (DNS is automatic if the domain is on Cloudflare).
+The Cloudflare Worker `rzsystems` is connected to github.com/rayzupancic/rzsystems. Every push to `main` redeploys automatically.
+
+- Build command: blank. Deploy command: `npx wrangler deploy`.
+- Custom domains `rzsystems.com` and `www.rzsystems.com` are attached in the Worker's Settings → Domains & Routes.
 
 ## Things to update before launch
 
