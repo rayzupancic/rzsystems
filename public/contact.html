@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — RZSystems</title>
+<meta name="description" content="Contact RZSystems about security consulting for your construction company.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  :root {
+    --navy: #1B2A41;
+    --ink: #0F1826;
+    --steel: #3E4A56;
+    --steel-light: #8A97A5;
+    --orange: #F26A1B;
+    --orange-dark: #D4550E;
+    --bg: #F5F7F9;
+    --white: #FFFFFF;
+    --text: #2A333C;
+    --line: #2E4158;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text); background: var(--bg); line-height: 1.65;
+  }
+  h1, h2, h3 { line-height: 1.2; color: var(--navy); }
+  a { color: var(--orange-dark); }
+
+  /* ---------- Header ---------- */
+  header { position: sticky; top: 0; z-index: 100; background: var(--ink); box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+  .nav-inner { max-width: 1100px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand svg { height: 44px; width: auto; display: block; }
+  .brand-text { display: flex; flex-direction: column; }
+  .brand-name { font-size: 1.25rem; font-weight: 800; letter-spacing: .02em; color: var(--white); }
+  .brand-name .rz { color: var(--orange); }
+  .brand-tag { font-size: .62rem; letter-spacing: .22em; color: var(--steel-light); text-transform: uppercase; }
+  nav ul { display: flex; gap: 22px; list-style: none; align-items: center; }
+  nav a { color: #D7DEE6; text-decoration: none; font-size: .92rem; font-weight: 600; }
+  nav a:hover { color: var(--orange); }
+  .nav-cta { background: var(--orange); color: var(--white) !important; padding: 8px 16px; border-radius: 4px; }
+  .nav-cta:hover { background: var(--orange-dark); }
+  @media (max-width: 860px) { nav ul { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: radial-gradient(ellipse at 80% 20%, #24384F 0%, var(--ink) 65%);
+    color: var(--white); padding: 92px 24px 100px; position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; opacity: .05; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpolygon points='28,0 56,17 56,50 28,67 0,50 0,17' fill='none' stroke='white' stroke-width='2'/%3E%3Cpolygon points='28,66 56,83 56,116 28,133 0,116 0,83' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E");
+    background-size: 56px 100px;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center; }
+  .kicker { color: var(--orange); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: .8rem; }
+  .hero h1 { color: var(--white); font-size: clamp(2rem, 4.6vw, 3.2rem); margin: 14px 0 20px; }
+  .hero p.lede { font-size: 1.15rem; color: #C9D3DD; margin-bottom: 34px; }
+  .hero p.lede.lede-intro { margin-bottom: 18px; }
+  .hero ul.hero-points { list-style: none; margin: 0 0 22px; }
+  .hero ul.hero-points li { position: relative; padding-left: 28px; margin: 8px 0; font-size: 1.1rem; color: #C9D3DD; }
+  .hero ul.hero-points li::before { content: "\2713"; color: var(--orange); position: absolute; left: 2px; font-weight: 800; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 700; border-radius: 4px; padding: 14px 26px; font-size: 1rem; }
+  .btn-primary { background: var(--orange); color: var(--white); }
+  .btn-primary:hover { background: var(--orange-dark); }
+  .btn-ghost { border: 2px solid var(--steel-light); color: var(--white); margin-left: 12px; }
+  .btn-ghost:hover { border-color: var(--white); }
+  .creds { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .creds span { border: 1px solid var(--line); background: rgba(255,255,255,.05); color: #E4EAF0; font-size: .8rem; font-weight: 700; letter-spacing: .08em; padding: 6px 12px; border-radius: 4px; }
+  .creds span b { color: var(--orange); }
+  .vuln { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start; }
+  .vuln p { margin-bottom: 16px; }
+  .rating { list-style: none; }
+  .rating li { display: flex; gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .94rem; }
+  .rating .sev { flex: 0 0 82px; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 3px 0; text-align: center; border-radius: 3px; color: #fff; }
+  .sev.c { background: #B3261E; } .sev.h { background: #D4550E; } .sev.m { background: #A07A10; } .sev.l { background: #3E6A8A; }
+  .dark a { color: var(--orange); }
+  @media (max-width: 860px) { .vuln { grid-template-columns: 1fr; } }
+  .hero-panel { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 10px; padding: 26px; }
+  .hero-panel h3 { color: var(--white); font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 14px; }
+  .hero-panel ul { list-style: none; }
+  .hero-panel li { padding: 10px 0 10px 28px; position: relative; color: #C9D3DD; font-size: .95rem; border-bottom: 1px solid var(--line); }
+  .hero-panel li:last-child { border-bottom: none; }
+  .hero-panel li::before { content: "✕"; color: var(--orange); position: absolute; left: 2px; font-weight: 800; }
+  @media (max-width: 860px) { .hero-inner { grid-template-columns: 1fr; } .btn-ghost { margin: 12px 0 0; } }
+
+  /* ---------- Sections ---------- */
+  section { padding: 76px 24px; }
+  .inner { max-width: 1100px; margin: 0 auto; }
+  .section-kicker { color: var(--orange-dark); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .78rem; }
+  section h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 10px 0 14px; }
+  .section-intro { max-width: 780px; color: var(--steel); margin-bottom: 40px; font-size: 1.05rem; }
+  .alt { background: var(--white); }
+  .dark { background: var(--navy); color: #C9D3DD; }
+  .dark h2, .dark h3 { color: var(--white); }
+  .dark .section-kicker { color: var(--orange); }
+  .dark .section-intro { color: #C9D3DD; }
+
+  /* ---------- Threats ---------- */
+  .threats { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+  .threat { border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 6px; padding: 22px; background: rgba(0,0,0,.12); }
+  .threat h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .threat p { font-size: .93rem; }
+
+  /* ---------- Cards ---------- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .card { background: var(--white); border-radius: 8px; padding: 26px; border-top: 4px solid var(--orange); box-shadow: 0 1px 4px rgba(27,42,65,.08); }
+  .card .tag { display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--steel-light); margin-bottom: 8px; }
+  .card h3 { font-size: 1.08rem; margin-bottom: 10px; }
+  .card p { font-size: .95rem; color: var(--steel); }
+  .card.wide { grid-column: 1 / -1; background: var(--navy); }
+  .card.wide h3 { color: var(--white); font-size: 1.2rem; }
+  .card.wide p { color: #C9D3DD; font-size: 1rem; max-width: 880px; }
+  .card.wide .tag { color: var(--orange); }
+
+  /* ---------- Foundations ---------- */
+  .found { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 1px solid #DDE3E9; }
+  .found div { padding: 22px 22px 22px 0; border-bottom: 1px solid #DDE3E9; }
+  .found h3 { font-size: 1rem; margin-bottom: 6px; }
+  .found p { font-size: .92rem; color: var(--steel); }
+
+  /* ---------- Why ---------- */
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .why-grid p { margin-bottom: 16px; }
+  .dark ul.ticks { list-style: none; margin-top: 4px; }
+  .dark ul.ticks li { padding: 10px 0 10px 30px; position: relative; border-bottom: 1px solid var(--line); }
+  .dark ul.ticks li::before { content: "▸"; color: var(--orange); position: absolute; left: 4px; font-weight: 700; }
+  @media (max-width: 860px) { .why-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Process ---------- */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; counter-reset: step; }
+  .step { background: var(--white); border-radius: 8px; padding: 24px; box-shadow: 0 1px 4px rgba(27,42,65,.08); }
+  .step::before { counter-increment: step; content: counter(step, decimal-leading-zero); display: block; font-size: 1.6rem; font-weight: 800; color: var(--orange); margin-bottom: 8px; }
+  .step h3 { font-size: 1.02rem; margin-bottom: 8px; }
+  .step p { font-size: .92rem; color: var(--steel); }
+  .cycle { display: grid; grid-template-columns: 1fr minmax(300px, 380px) 1fr; grid-template-areas: "s1 wheel s2" "s4 wheel s3"; gap: 24px 32px; align-items: center; margin-top: 10px; counter-reset: step; }
+  .cycle .steps { display: contents; }
+  .cycle .step:nth-child(1) { grid-area: s1; }
+  .cycle .step:nth-child(2) { grid-area: s2; }
+  .cycle .step:nth-child(3) { grid-area: s3; }
+  .cycle .step:nth-child(4) { grid-area: s4; }
+  .cycle-wheel { grid-area: wheel; }
+  .cycle-wheel svg { width: 100%; height: auto; display: block; }
+  .cw-num { fill: rgba(255,255,255,.8); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-anchor: middle; }
+  .cw-name { fill: #FFFFFF; font-size: 17px; font-weight: 800; text-anchor: middle; }
+  .cw-kicker { fill: var(--orange); font-size: 13px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; text-anchor: middle; }
+  .cw-center { fill: var(--navy); font-size: 23px; font-weight: 800; text-anchor: middle; }
+  @media (max-width: 860px) { .cycle { grid-template-columns: 1fr; grid-template-areas: "wheel" "s1" "s2" "s3" "s4"; } .cycle-wheel { width: 100%; max-width: 340px; margin: 0 auto 8px; } }
+
+  /* ---------- About / Contact ---------- */
+  .about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 48px; align-items: start; }
+  .about-grid p { margin-bottom: 16px; color: var(--steel); }
+  .about-grid p.blog-link a { color: var(--orange); font-weight: 700; text-decoration: none; }
+  .about-grid p.blog-link a:hover { text-decoration: underline; }
+  .credly-wrap { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+  .about-aside { background: var(--bg); border-left: 4px solid var(--orange); border-radius: 6px; padding: 24px; }
+  .about-aside h3 { font-size: 1rem; margin-bottom: 10px; }
+  .about-aside ul { list-style: none; }
+  .about-aside li { padding: 6px 0; font-size: .93rem; color: var(--steel); }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+
+  .contact { background: radial-gradient(ellipse at 50% 0%, #24384F 0%, var(--ink) 70%); color: #C9D3DD; text-align: center; }
+  .contact h2 { color: var(--white); }
+  .contact p { max-width: 640px; margin: 0 auto 30px; }
+  .contact .section-kicker { color: var(--orange); }
+  .contact-page { min-height: calc(100vh - 160px); }
+  .contact-form { max-width: 720px; margin: 44px auto 0; text-align: left; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 10px; padding: 30px; }
+  .contact-form h3 { color: var(--white); font-size: 1.25rem; margin-bottom: 6px; text-align: center; }
+  .contact-form .form-note { text-align: center; font-size: .92rem; margin: 0 auto 22px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+  .form-grid .full { grid-column: 1 / -1; }
+  .contact-form label { display: block; font-size: .85rem; font-weight: 700; color: #E4EAF0; margin-bottom: 6px; }
+  .contact-form label .req { color: var(--orange); }
+  .contact-form input, .contact-form select, .contact-form textarea { width: 100%; font: inherit; font-size: .95rem; color: var(--white); background: rgba(10,16,25,.6); border: 1px solid var(--line); border-radius: 4px; padding: 11px 12px; }
+  .contact-form select option { color: var(--ink); }
+  .contact-form textarea { min-height: 140px; resize: vertical; }
+  .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 2px rgba(242,106,27,.25); }
+  .contact-form .btn { border: none; cursor: pointer; margin-top: 20px; width: 100%; }
+  .contact-form .btn[disabled] { opacity: .6; cursor: wait; }
+  .contact-form .form-status { text-align: center; margin: 14px 0 0; font-weight: 700; min-height: 1.4em; }
+  .contact-form .form-status.ok { color: #7DDA9B; }
+  .contact-form .form-status.err { color: #FF8F7A; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } .contact-form { padding: 22px; } }
+
+  footer { background: #0A1019; color: #7C8794; font-size: .85rem; padding: 26px 24px; }
+  footer .inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  footer a { color: #A6B2BF; text-decoration: none; }
+</style>
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="RZSystems home">
+      <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
+        <path fill="#F26A1B" fill-rule="evenodd" d="M32 3L57.1 17.5V46.5L32 61L6.9 46.5V17.5Z M15 32A17 17 0 1 0 49 32A17 17 0 1 0 15 32Z"/>
+        <path fill="#FFFFFF" d="M32 21.5A6 6 0 0 1 35.2 32.6L37.5 43H26.5L28.8 32.6A6 6 0 0 1 32 21.5Z"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name"><span class="rz">RZ</span>SYSTEMS</span>
+        <span class="brand-tag">Cybersecurity for Construction</span>
+      </span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/#threats">Threats</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#vulnerability">Scanning</a></li>
+        <li><a href="/#process">How It Works</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a class="nav-cta" href="/contact.html" aria-current="page">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="contact contact-page">
+    <div class="inner">
+      <p class="section-kicker">Contact Us</p>
+      <h2>Tell us what's on your mind.</h2>
+      <p>Share a little about your company and the questions, issues, or problems you'd like help with. Prefer email? Write to <a href="mailto:info@rzsystems.com" style="color:var(--orange)">info@rzsystems.com</a>.</p>
+      <form id="contact-form" class="contact-form" novalidate>
+        <input type="hidden" name="access_key" value="c03fce3a-f28d-4cf7-ab1e-4e42fba1e3e9">
+        <input type="hidden" name="subject" value="New inquiry from rzsystems.com">
+        <input type="hidden" name="from_name" value="RZSystems website">
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-grid">
+          <div><label for="cf-name">Name <span class="req">*</span></label><input id="cf-name" name="name" type="text" autocomplete="name" required></div>
+          <div><label for="cf-email">Email <span class="req">*</span></label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+          <div><label for="cf-phone">Phone</label><input id="cf-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div><label for="cf-size">Company size</label>
+            <select id="cf-size" name="company_size">
+              <option value="">Select…</option>
+              <option>1–10 employees</option>
+              <option>11–50 employees</option>
+              <option>51–200 employees</option>
+              <option>201–500 employees</option>
+              <option>500+ employees</option>
+            </select></div>
+          <div><label for="cf-city">City</label><input id="cf-city" name="city" type="text" autocomplete="address-level2"></div>
+          <div><label for="cf-state">State</label><input id="cf-state" name="state" type="text" autocomplete="address-level1"></div>
+          <div class="full"><label for="cf-msg">Questions you have, issues you'd like to solve, or problems you want to address <span class="req">*</span></label><textarea id="cf-msg" name="message" required></textarea></div>
+        </div>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <span>© 2026 RZSystems · Cybersecurity for Construction</span>
+    <span><a href="https://www.grumblesoft.com" target="_blank" rel="noopener">Technical blog</a> &nbsp;·&nbsp; <a href="/">Home</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var f = document.getElementById('contact-form');
+  if (!f) return;
+  var status = f.querySelector('.form-status'), btn = f.querySelector('button[type=submit]');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.className = 'form-status'; status.textContent = '';
+    if (!f.checkValidity()) { status.className = 'form-status err'; status.textContent = 'Please fill in your name, a valid email, and a short description.'; f.reportValidity(); return; }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.success) { f.reset(); status.className = 'form-status ok'; status.textContent = 'Thanks! Your message was sent. We\'ll be in touch shortly.'; }
+        else { throw new Error(d.message || 'error'); }
+      })
+      .catch(function () { status.className = 'form-status err'; status.textContent = 'Sorry, something went wrong. Please email info@rzsystems.com instead.'; })
+      .then(function () { btn.disabled = false; btn.textContent = 'Send Message'; });
+  });
+})();
+</script>
+<script>
+(function () {
+  var f = document.getElementById('contact-form');
+  if (!f) return;
+  var status = f.querySelector('.form-status'), btn = f.querySelector('button[type=submit]');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.className = 'form-status'; status.textContent = '';
+    if (!f.checkValidity()) { status.className = 'form-status err'; status.textContent = 'Please fill in your name, a valid email, and a short description.'; f.reportValidity(); return; }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.success) { f.reset(); status.className = 'form-status ok'; status.textContent = 'Thanks! Your message was sent. We\'ll be in touch shortly.'; }
+        else { throw new Error(d.message || 'error'); }
+      })
+      .catch(function () { status.className = 'form-status err'; status.textContent = 'Sorry, something went wrong. Please email info@rzsystems.com instead.'; })
+      .then(function () { btn.disabled = false; btn.textContent = 'Send Message'; });
+  });
+})();
+</script>
+<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+</body>
+</html>
