@@ -165,6 +165,24 @@
   .contact h2 { color: var(--white); }
   .contact p { max-width: 640px; margin: 0 auto 30px; }
   .contact .section-kicker { color: var(--orange); }
+  .contact-form { max-width: 720px; margin: 44px auto 0; text-align: left; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 10px; padding: 30px; }
+  .contact-form h3 { color: var(--white); font-size: 1.25rem; margin-bottom: 6px; text-align: center; }
+  .contact-form .form-note { text-align: center; font-size: .92rem; margin: 0 auto 22px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+  .form-grid .full { grid-column: 1 / -1; }
+  .contact-form label { display: block; font-size: .85rem; font-weight: 700; color: #E4EAF0; margin-bottom: 6px; }
+  .contact-form label .req { color: var(--orange); }
+  .contact-form input, .contact-form select, .contact-form textarea { width: 100%; font: inherit; font-size: .95rem; color: var(--white); background: rgba(10,16,25,.6); border: 1px solid var(--line); border-radius: 4px; padding: 11px 12px; }
+  .contact-form select option { color: var(--ink); }
+  .contact-form textarea { min-height: 140px; resize: vertical; }
+  .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 2px rgba(242,106,27,.25); }
+  .contact-form .btn { border: none; cursor: pointer; margin-top: 20px; width: 100%; }
+  .contact-form .btn[disabled] { opacity: .6; cursor: wait; }
+  .contact-form .form-status { text-align: center; margin: 14px 0 0; font-weight: 700; min-height: 1.4em; }
+  .contact-form .form-status.ok { color: #7DDA9B; }
+  .contact-form .form-status.err { color: #FF8F7A; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } .contact-form { padding: 22px; } }
 
   footer { background: #0A1019; color: #7C8794; font-size: .85rem; padding: 26px 24px; }
   footer .inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
@@ -193,7 +211,7 @@
         <li><a href="#vulnerability">Scanning</a></li>
         <li><a href="#process">How It Works</a></li>
         <li><a href="#about">About</a></li>
-        <li><a class="nav-cta" href="https://calendly.com/ray-rzsystems/consultation" target="_blank" rel="noopener" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/ray-rzsystems/consultation'});return false;">Book a Consultation</a></li>
+        <li><a class="nav-cta" href="#contact-form">Contact Us</a></li>
       </ul>
     </nav>
   </div>
@@ -483,6 +501,33 @@
       <p>Book a security consultation by the hour: a straightforward look at your biggest risks and the few changes that would protect you most. You pay only for the time you use, with no retainer and no hard sell.</p>
       <a class="btn btn-primary" href="https://calendly.com/ray-rzsystems/consultation" target="_blank" rel="noopener" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/ray-rzsystems/consultation'});return false;">Book an Introductory Consultation</a>
       <a class="btn btn-ghost" href="mailto:ray@rzsystems.com?subject=Security%20Consultation%20Request">Email ray@rzsystems.com</a>
+      <form id="contact-form" class="contact-form" novalidate>
+        <h3>Contact Us</h3>
+        <p class="form-note">Tell us a little about your company and what's on your mind.</p>
+        <input type="hidden" name="access_key" value="c03fce3a-f28d-4cf7-ab1e-4e42fba1e3e9">
+        <input type="hidden" name="subject" value="New inquiry from rzsystems.com">
+        <input type="hidden" name="from_name" value="RZSystems website">
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-grid">
+          <div><label for="cf-name">Name <span class="req">*</span></label><input id="cf-name" name="name" type="text" autocomplete="name" required></div>
+          <div><label for="cf-email">Email <span class="req">*</span></label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+          <div><label for="cf-phone">Phone</label><input id="cf-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div><label for="cf-size">Company size</label>
+            <select id="cf-size" name="company_size">
+              <option value="">Select…</option>
+              <option>1–10 employees</option>
+              <option>11–50 employees</option>
+              <option>51–200 employees</option>
+              <option>201–500 employees</option>
+              <option>500+ employees</option>
+            </select></div>
+          <div><label for="cf-city">City</label><input id="cf-city" name="city" type="text" autocomplete="address-level2"></div>
+          <div><label for="cf-state">State</label><input id="cf-state" name="state" type="text" autocomplete="address-level1"></div>
+          <div class="full"><label for="cf-msg">Questions you have, issues you'd like to solve, or problems you want to address <span class="req">*</span></label><textarea id="cf-msg" name="message" required></textarea></div>
+        </div>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 
@@ -495,6 +540,27 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var f = document.getElementById('contact-form');
+  if (!f) return;
+  var status = f.querySelector('.form-status'), btn = f.querySelector('button[type=submit]');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.className = 'form-status'; status.textContent = '';
+    if (!f.checkValidity()) { status.className = 'form-status err'; status.textContent = 'Please fill in your name, a valid email, and a short description.'; f.reportValidity(); return; }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.success) { f.reset(); status.className = 'form-status ok'; status.textContent = 'Thanks! Your message was sent. We\'ll be in touch shortly.'; }
+        else { throw new Error(d.message || 'error'); }
+      })
+      .catch(function () { status.className = 'form-status err'; status.textContent = 'Sorry, something went wrong. Please email ray@rzsystems.com instead.'; })
+      .then(function () { btn.disabled = false; btn.textContent = 'Send Message'; });
+  });
+})();
+</script>
 <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 </body>
 </html>
