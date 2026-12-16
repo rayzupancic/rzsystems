@@ -135,6 +135,19 @@
   .step::before { counter-increment: step; content: counter(step, decimal-leading-zero); display: block; font-size: 1.6rem; font-weight: 800; color: var(--orange); margin-bottom: 8px; }
   .step h3 { font-size: 1.02rem; margin-bottom: 8px; }
   .step p { font-size: .92rem; color: var(--steel); }
+  .cycle { display: grid; grid-template-columns: 1fr minmax(300px, 380px) 1fr; grid-template-areas: "s1 wheel s2" "s4 wheel s3"; gap: 24px 32px; align-items: center; margin-top: 10px; counter-reset: step; }
+  .cycle .steps { display: contents; }
+  .cycle .step:nth-child(1) { grid-area: s1; }
+  .cycle .step:nth-child(2) { grid-area: s2; }
+  .cycle .step:nth-child(3) { grid-area: s3; }
+  .cycle .step:nth-child(4) { grid-area: s4; }
+  .cycle-wheel { grid-area: wheel; }
+  .cycle-wheel svg { width: 100%; height: auto; display: block; }
+  .cw-num { fill: rgba(255,255,255,.8); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-anchor: middle; }
+  .cw-name { fill: #FFFFFF; font-size: 17px; font-weight: 800; text-anchor: middle; }
+  .cw-kicker { fill: var(--orange); font-size: 13px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; text-anchor: middle; }
+  .cw-center { fill: var(--navy); font-size: 23px; font-weight: 800; text-anchor: middle; }
+  @media (max-width: 860px) { .cycle { grid-template-columns: 1fr; grid-template-areas: "wheel" "s1" "s2" "s3" "s4"; } .cycle-wheel { width: 100%; max-width: 340px; margin: 0 auto 8px; } }
 
   /* ---------- About / Contact ---------- */
   .about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 48px; align-items: start; }
@@ -384,22 +397,43 @@
     <div class="inner">
       <p class="section-kicker">How It Works</p>
       <h2>A straightforward path to being secure.</h2>
-      <div class="steps">
-        <div class="step">
-          <h3>Assess</h3>
-          <p>An hourly consultation, then a review of your accounts, devices, network, and payment processes based on the Center for Internet Security (CIS) Controls. No jargon and no scare tactics.</p>
+      <div class="cycle">
+        <div class="cycle-wheel">
+          <svg viewBox="-200 -200 400 400" role="img" aria-labelledby="cycle-title">
+            <title id="cycle-title">Continuous cycle: Assess, Prioritize, Harden, Monitor, then back to Assess</title>
+            <path d="M-184.8,-8.1 A185,185 0 0 1 -8.1,-184.8 L16.6,-145.6 L-4.7,-107.9 A108,108 0 0 0 -107.9,-4.7 L-143.6,-29.2 Z" fill="#F26A1B"/>
+            <text x="-95.1" y="-117.4" class="cw-num">01</text>
+            <text x="-95.1" y="-97.4" class="cw-name">Assess</text>
+            <path d="M8.1,-184.8 A185,185 0 0 1 184.8,-8.1 L145.6,16.6 L107.9,-4.7 A108,108 0 0 0 4.7,-107.9 L29.2,-143.6 Z" fill="#1B2A41"/>
+            <text x="111.4" y="-101.1" class="cw-num">02</text>
+            <text x="111.4" y="-81.1" class="cw-name">Prioritize</text>
+            <path d="M184.8,8.1 A185,185 0 0 1 8.1,184.8 L-16.6,145.6 L4.7,107.9 A108,108 0 0 0 107.9,4.7 L143.6,29.2 Z" fill="#F26A1B"/>
+            <text x="95.1" y="105.4" class="cw-num">03</text>
+            <text x="95.1" y="125.4" class="cw-name">Harden</text>
+            <path d="M-8.1,184.8 A185,185 0 0 1 -184.8,8.1 L-145.6,-16.6 L-107.9,4.7 A108,108 0 0 0 -4.7,107.9 L-29.2,143.6 Z" fill="#1B2A41"/>
+            <text x="-111.4" y="89.1" class="cw-num">04</text>
+            <text x="-111.4" y="109.1" class="cw-name">Monitor</text>
+            <text x="0" y="-8" class="cw-kicker">Continuous</text>
+            <text x="0" y="18" class="cw-center">Security Cycle</text>
+          </svg>
         </div>
-        <div class="step">
-          <h3>Prioritize</h3>
-          <p>A ranked roadmap of what's urgent, what can wait, and what each item roughly costs, so you decide with full information.</p>
-        </div>
-        <div class="step">
-          <h3>Harden</h3>
-          <p>We put the controls in place in planned phases that don't disrupt operations, working nights, weekends, and slow seasons when it matters.</p>
-        </div>
-        <div class="step">
-          <h3>Monitor</h3>
-          <p>Ongoing scanning, patch oversight, phishing tests, and quarterly reporting at a predictable monthly rate.</p>
+        <div class="steps">
+          <div class="step">
+            <h3>Assess</h3>
+            <p>An hourly consultation, then a review of your accounts, devices, network, and payment processes based on the Center for Internet Security (CIS) Controls. No jargon and no scare tactics.</p>
+          </div>
+          <div class="step">
+            <h3>Prioritize</h3>
+            <p>A ranked roadmap of what's urgent, what can wait, and what each item roughly costs, so you decide with full information.</p>
+          </div>
+          <div class="step">
+            <h3>Harden</h3>
+            <p>We put the controls in place in planned phases that don't disrupt operations, working nights, weekends, and slow seasons when it matters.</p>
+          </div>
+          <div class="step">
+            <h3>Monitor</h3>
+            <p>Ongoing scanning, patch oversight, phishing tests, and quarterly reporting at a predictable monthly rate.</p>
+          </div>
         </div>
       </div>
     </div>
