@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact Us — RZSystems</title>
-<meta name="description" content="Contact RZSystems about security consulting for your construction company.">
+<meta name="description" content="Contact RZSystems about security consulting for your business.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
   :root {
@@ -42,7 +42,7 @@
   nav a:hover { color: var(--orange); }
   .nav-cta { background: var(--orange); color: var(--white) !important; padding: 8px 16px; border-radius: 4px; }
   .nav-cta:hover { background: var(--orange-dark); }
-  @media (max-width: 860px) { nav ul { display: none; } }
+  @media (max-width: 1050px) { nav ul { display: none; } }
 
   /* ---------- Hero ---------- */
   .hero {
@@ -202,7 +202,7 @@
       </svg>
       <span class="brand-text">
         <span class="brand-name"><span class="rz">RZ</span>SYSTEMS</span>
-        <span class="brand-tag">Cybersecurity for Construction</span>
+        <span class="brand-tag">Cybersecurity Consulting</span>
       </span>
     </a>
     <nav aria-label="Main">
@@ -211,6 +211,7 @@
         <li><a href="/#services">Services</a></li>
         <li><a href="/#vulnerability">Scanning</a></li>
         <li><a href="/#process">How It Works</a></li>
+        <li><a href="/#testing">How We Test</a></li>
         <li><a href="/#about">About</a></li>
         <li><a class="nav-cta" href="/contact.html" aria-current="page">Contact Us</a></li>
       </ul>
@@ -257,32 +258,11 @@
 
 <footer>
   <div class="inner">
-    <span>© 2026 RZSystems · Cybersecurity for Construction</span>
-    <span><a href="https://www.grumblesoft.com" target="_blank" rel="noopener">Technical blog</a> &nbsp;·&nbsp; <a href="/">Home</a></span>
+    <span>© 2026 RZSystems · Cybersecurity Consulting<br>RZSystems is operated by RZ Systems LLC, a Colorado limited liability company</span>
+    <span><a href="/security.html">Report a vulnerability</a> &nbsp;·&nbsp; <a href="https://www.grumblesoft.com" target="_blank" rel="noopener">Technical blog</a> &nbsp;·&nbsp; <a href="/">Home</a></span>
   </div>
 </footer>
 
-<script>
-(function () {
-  var f = document.getElementById('contact-form');
-  if (!f) return;
-  var status = f.querySelector('.form-status'), btn = f.querySelector('button[type=submit]');
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    status.className = 'form-status'; status.textContent = '';
-    if (!f.checkValidity()) { status.className = 'form-status err'; status.textContent = 'Please fill in your name, a valid email, and a short description.'; f.reportValidity(); return; }
-    btn.disabled = true; btn.textContent = 'Sending…';
-    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (d.success) { f.reset(); status.className = 'form-status ok'; status.textContent = 'Thanks! Your message was sent. We\'ll be in touch shortly.'; }
-        else { throw new Error(d.message || 'error'); }
-      })
-      .catch(function () { status.className = 'form-status err'; status.textContent = 'Sorry, something went wrong. Please email info@rzsystems.com instead.'; })
-      .then(function () { btn.disabled = false; btn.textContent = 'Send Message'; });
-  });
-})();
-</script>
 <script>
 (function () {
   var f = document.getElementById('contact-form');

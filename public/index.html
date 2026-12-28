@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RZSystems — Cybersecurity Consulting for Construction Companies</title>
-<meta name="description" content="RZSystems protects small and mid-sized construction companies from wire fraud, ransomware, and email compromise. Led by a CISSP, CISM, and CISA with banking and mortgage security experience, using Tenable vulnerability management and the Center for Internet Security (CIS) Controls.">
+<title>RZSystems — Cybersecurity Consulting for Small and Mid-Sized Businesses</title>
+<meta name="description" content="RZSystems protects small and mid-sized businesses, including nonprofits, accounting and law firms, contractors, medical practices, and software developers, from wire fraud, ransomware, and email compromise. Led by a CISSP, CISM, and CISA with security experience in banking and mortgage and technology leadership in construction, using Tenable vulnerability management and the Center for Internet Security (CIS) Controls.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
   :root {
@@ -42,7 +42,7 @@
   nav a:hover { color: var(--orange); }
   .nav-cta { background: var(--orange); color: var(--white) !important; padding: 8px 16px; border-radius: 4px; }
   .nav-cta:hover { background: var(--orange-dark); }
-  @media (max-width: 860px) { nav ul { display: none; } }
+  @media (max-width: 1050px) { nav ul { display: none; } }
 
   /* ---------- Hero ---------- */
   .hero {
@@ -155,7 +155,7 @@
   .about-grid p.blog-link a { color: var(--orange); font-weight: 700; text-decoration: none; }
   .about-grid p.blog-link a:hover { text-decoration: underline; }
   .credly-wrap { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
-  .about-aside { background: var(--bg); border-left: 4px solid var(--orange); border-radius: 6px; padding: 24px; }
+  .about-aside { background: var(--white); border-left: 4px solid var(--orange); border-radius: 6px; padding: 24px; }
   .about-aside h3 { font-size: 1rem; margin-bottom: 10px; }
   .about-aside ul { list-style: none; }
   .about-aside li { padding: 6px 0; font-size: .93rem; color: var(--steel); }
@@ -187,6 +187,44 @@
   footer { background: #0A1019; color: #7C8794; font-size: .85rem; padding: 26px 24px; }
   footer .inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
   footer a { color: #A6B2BF; text-decoration: none; }
+
+  /* ---------- How we test / work samples / policy pages ---------- */
+  .dark .threat .more, .samples .more { font-weight: 700; }
+  .section-links { margin-top: 30px; }
+  .section-links a { font-weight: 700; margin-right: 26px; display: inline-block; }
+  .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .samples .card { background: var(--bg); }
+  .samples .card h3 a { color: var(--navy); }
+  .samples.five { grid-template-columns: repeat(6, 1fr); }
+  .samples.five .card { grid-column: span 2; }
+  .samples.five .card:nth-child(n+4) { grid-column: span 3; }
+  @media (max-width: 860px) { .samples.five { grid-template-columns: 1fr; } .samples.five .card:nth-child(n) { grid-column: auto; } }
+  .page-head { background: radial-gradient(ellipse at 80% 20%, #24384F 0%, var(--ink) 65%); color: #C9D3DD; padding: 64px 24px; }
+  .page-head h1 { color: var(--white); font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 12px 0 16px; }
+  .page-head p.lede { max-width: 780px; font-size: 1.1rem; }
+  .prose { max-width: 820px; }
+  .prose p { margin-bottom: 16px; }
+  .prose.doc h2 { font-size: 1.45rem; margin: 36px 0 12px; }
+  .prose.doc h2:first-child, .prose.doc .tagline + h2 { margin-top: 0; }
+  .prose h3 { margin: 26px 0 8px; font-size: 1.1rem; }
+  .prose ul, .prose ol { margin: 0 0 18px 22px; }
+  .prose li { margin: 8px 0; }
+  .prose .tagline { margin-bottom: 18px; }
+  .table-wrap { overflow-x: auto; margin-bottom: 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: .94rem; background: var(--white); }
+  th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid #DDE3E9; }
+  th { color: var(--navy); }
+  .code-label { font-weight: 700; color: var(--navy); font-size: .9rem; margin: 18px 0 6px; }
+  pre { background: var(--ink); color: #E4EAF0; border-left: 4px solid #3E8E5A; border-radius: 6px; padding: 14px 16px; overflow-x: auto; font: .84rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  pre.bad { border-left-color: #B3261E; }
+  .finding pre + p { margin: 14px 0 0; font-size: .95rem; }
+  .sample-banner { background: #FFF3EA; border: 2px solid var(--orange); border-radius: 6px; padding: 16px 20px; margin-bottom: 28px; }
+  .finding { background: var(--white); border-radius: 8px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(27,42,65,.08); }
+  .finding h3 { margin: 10px 0 12px; font-size: 1.12rem; }
+  .finding dl { display: grid; grid-template-columns: 130px 1fr; gap: 8px 16px; font-size: .95rem; }
+  .finding dt { font-weight: 700; color: var(--navy); }
+  .finding .sev { display: inline-block; min-width: 82px; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 3px 8px; text-align: center; border-radius: 3px; color: #fff; }
+  @media (max-width: 640px) { .finding dl { grid-template-columns: 1fr; gap: 2px; } .finding dd { margin-bottom: 10px; } }
 </style>
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 </head>
@@ -201,7 +239,7 @@
       </svg>
       <span class="brand-text">
         <span class="brand-name"><span class="rz">RZ</span>SYSTEMS</span>
-        <span class="brand-tag">Cybersecurity for Construction</span>
+        <span class="brand-tag">Cybersecurity Consulting</span>
       </span>
     </a>
     <nav aria-label="Main">
@@ -210,6 +248,7 @@
         <li><a href="#services">Services</a></li>
         <li><a href="#vulnerability">Scanning</a></li>
         <li><a href="#process">How It Works</a></li>
+        <li><a href="#testing">How We Test</a></li>
         <li><a href="#about">About</a></li>
         <li><a class="nav-cta" href="/contact.html">Contact Us</a></li>
       </ul>
@@ -223,9 +262,9 @@
   <div class="hero">
     <div class="hero-inner">
       <div>
-        <p class="kicker">Cybersecurity for Contractors</p>
+        <p class="kicker">Cybersecurity for Small and Mid-Sized Businesses</p>
         <h1>Security in the Age of AI</h1>
-        <p class="lede lede-intro">We provide small and mid-sized construction companies with security consulting services. This can range from a few hours of consulting on a specific issue or threat, to building an entire security program using the Center for Internet Security (CIS) Critical Security Controls framework. We work on an as-needed or ongoing basis on control topics such as vulnerability detection and user education.</p>
+        <p class="lede lede-intro">We provide security consulting services to small and mid-sized businesses, including nonprofits, accounting and law firms, contractors, medical practices, and software developers. This can range from a few hours of consulting on a specific issue or threat, to building an entire security program using the Center for Internet Security (CIS) Critical Security Controls framework. We work on an as-needed or ongoing basis on control topics such as vulnerability detection and user education.</p>
         <ul class="hero-points">
           <li>Technology agnostic &mdash; we will recommend the technology that makes the most sense</li>
           <li>Clear explanations and practical fixes</li>
@@ -241,9 +280,9 @@
         <ul>
           <li>Phishing, including AI-written emails and deepfake calls</li>
           <li>Spoofed vendor invoices and changed bank details</li>
-          <li>Ransomware that locks up estimating and accounting</li>
+          <li>Ransomware that locks up files and accounting</li>
           <li>Hijacked email accounts sending fraud to your customers</li>
-          <li>Lost or unmanaged jobsite laptops and tablets</li>
+          <li>Lost or unmanaged laptops, phones, and tablets</li>
           <li>Failed cyber insurance questionnaires</li>
         </ul>
       </aside>
@@ -253,25 +292,56 @@
   <!-- ================= THREATS ================= -->
   <section id="threats" class="dark">
     <div class="inner">
-      <p class="section-kicker">Why Contractors Are Targets</p>
+      <p class="section-kicker">Why Smaller Businesses Are Targets</p>
       <h2>Big payments, many vendors, and nobody watching the door.</h2>
-      <p class="section-intro">Construction companies move large sums to subcontractors and suppliers, work out of trucks and trailers, and rarely have anyone whose job is security. Attackers know it. These are the attacks we see most often, and the ones our work is built to stop.</p>
+      <p class="section-intro">Small and mid-sized businesses pay many vendors, work from offices, homes, and the field, and rarely have anyone whose job is security. Attackers know it. These are the attacks we see most often, and the ones our work is built to stop.</p>
       <div class="threats">
         <div class="threat">
           <h3>Payment &amp; Invoice Fraud</h3>
-          <p>A "supplier" emails new bank details right before a draw. The money is gone before anyone calls to check.</p>
+          <p>A "supplier" emails new bank details right before a payment is due. The money is gone before anyone calls to check.</p>
         </div>
         <div class="threat">
           <h3>Email Account Takeover</h3>
-          <p>One phished password gives an attacker your PM's inbox, your bid history, and a trusted address to defraud your customers from.</p>
+          <p>One phished password gives an attacker a manager's inbox, your past quotes and contracts, and a trusted address to defraud your customers from.</p>
         </div>
         <div class="threat">
           <h3>Ransomware</h3>
-          <p>Encrypted file shares and ERP data stop payroll, billing, and estimating, often for weeks, unless backups were tested and isolated.</p>
+          <p>Encrypted file shares and accounting data stop payroll, billing, and daily work, often for weeks, unless backups were tested and isolated.</p>
         </div>
         <div class="threat">
-          <h3>Exposed Jobsite Tech</h3>
-          <p>Trailer routers, cameras, and shared tablets with default passwords and no updates are an easy way into the office network.</p>
+          <h3>Exposed Remote Sites</h3>
+          <p>Routers, cameras, and shared tablets at branch offices and field sites with default passwords and no updates are an easy way into the office network.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHO WE HELP ================= -->
+  <section id="who" class="alt">
+    <div class="inner">
+      <p class="section-kicker">Who We Help</p>
+      <h2>Security for small and mid-sized organizations.</h2>
+      <p class="section-intro">The basics of good security are the same everywhere. What you need to protect, and the rules you have to follow, depend on the work you do.</p>
+      <div class="samples five">
+        <div class="card">
+          <h3>Nonprofits</h3>
+          <p>Donor records, online giving, and shared or volunteer accounts, usually on a tight budget. We start with the few controls that reduce the most risk.</p>
+        </div>
+        <div class="card">
+          <h3>Accounting &amp; Law Firms</h3>
+          <p>Client tax, financial, and case files are valuable to attackers. Tax preparers also need a written information security plan, and we can help you build one.</p>
+        </div>
+        <div class="card">
+          <h3>Construction &amp; Contractors</h3>
+          <p>Large payments to subcontractors and suppliers, and devices spread across jobsites. We bring years of technology leadership inside the construction industry.</p>
+        </div>
+        <div class="card">
+          <h3>Medical Practices</h3>
+          <p>Patient records have to stay private and available. HIPAA requires a risk analysis, and our assessments help you find and rank those risks.</p>
+        </div>
+        <div class="card">
+          <h3>Custom Software Developers</h3>
+          <p>Your clients trust the code you ship. We review it for security problems, scan the systems it runs on, and show your team how to fix what we find. <a href="/how-we-test.html">See how we test.</a></p>
         </div>
       </div>
     </div>
@@ -302,7 +372,7 @@
         <div class="card">
           <span class="tag">Identify</span>
           <h3>Asset Inventory</h3>
-          <p>A live list of every laptop, phone, tablet, server, and jobsite device, plus the software on each. You can't protect what you don't know you have.</p>
+          <p>A live list of every laptop, phone, tablet, server, and field device, plus the software on each. You can't protect what you don't know you have.</p>
         </div>
         <div class="card">
           <span class="tag">Detect</span>
@@ -312,12 +382,12 @@
         <div class="card">
           <span class="tag">Protect</span>
           <h3>Firewall &amp; Network Defense</h3>
-          <p>Properly configured firewalls and intrusion prevention at the office and on jobsites, with segmented networks so a compromised camera can't reach accounting.</p>
+          <p>Properly configured firewalls and intrusion prevention at the office and at remote sites, with segmented networks so a compromised camera can't reach accounting.</p>
         </div>
         <div class="card">
           <span class="tag">Train</span>
           <h3>Security Awareness &amp; Phishing Tests</h3>
-          <p>Short, practical training and simulated phishing that keep office staff and project managers sharp against the fake-invoice and spoofed-vendor schemes aimed at contractors.</p>
+          <p>Short, practical training and simulated phishing that keep employees and managers sharp against fake-invoice and spoofed-vendor schemes.</p>
         </div>
         <div class="card">
           <span class="tag">Recover</span>
@@ -332,12 +402,12 @@
         <div class="card">
           <span class="tag">Protect</span>
           <h3>Application Security</h3>
-          <p>Your web apps, customer portals, and internal tools sit behind Cloudflare's gateway and proxy, with a web application firewall, bot and DDoS protection, and Zero Trust access. Staff sign in through one controlled door, and no login page is left exposed to the internet.</p>
+          <p>Your web apps, customer portals, and internal tools sit behind Cloudflare's gateway and proxy, with a web application firewall, bot and DDoS protection, and Zero Trust access. Staff sign in through one controlled door, and no login page is left exposed to the internet. We also review your code for security problems and show you how to fix them. <a href="/sample-report.html">See a sample.</a></p>
         </div>
         <div class="card">
           <span class="tag">Secure AI</span>
           <h3>Claude &amp; AI Security</h3>
-          <p>Put AI to work on your company data safely. We build custom MCP connectors that let Claude reach your ERP, fleet, and project data through a Cloudflare proxy, with access controls and logging. You get real data analytics and answers without handing AI the keys to your systems.</p>
+          <p>Put AI to work on your company data safely. We build custom MCP connectors that let Claude reach your accounting, operations, and project data through a Cloudflare proxy, with access controls and logging. You get real data analytics and answers without handing AI the keys to your systems.</p>
         </div>
         <div class="card wide">
           <span class="tag">Advise</span>
@@ -377,9 +447,9 @@
     <div class="inner">
       <p class="section-kicker">Secure Foundations</p>
       <h2>Security that reaches the systems you actually run.</h2>
-      <p class="section-intro">Security fails when it stops at the edge of the IT closet. Because we know construction systems from the inside, we secure the places where contractor data really lives.</p>
+      <p class="section-intro">Security fails when it stops at the edge of the IT closet. We secure the places where your business data really lives.</p>
       <div class="found">
-        <div><h3>Construction ERP</h3><p>Tight user roles, audit trails, and safe integrations for the accounting system that pays everyone.</p></div>
+        <div><h3>Accounting &amp; ERP</h3><p>Tight user roles, audit trails, and safe integrations for the accounting system that pays everyone.</p></div>
         <div><h3>Google Workspace</h3><p>Sharing, retention, and admin settings locked down without getting in the way of collaboration.</p></div>
         <div><h3>Fleet &amp; Telematics</h3><p>Vendor access and API keys for fleet platforms reviewed and controlled.</p></div>
       </div>
@@ -390,18 +460,18 @@
   <section id="why" class="dark">
     <div class="inner">
       <p class="section-kicker">Why RZSystems</p>
-      <h2>A security consultant who has worked inside a construction company.</h2>
+      <h2>Security experience from banks, applied to businesses your size.</h2>
       <div class="why-grid">
         <div>
-          <p>Most security firms treat a contractor like any other office. It isn't. Your business runs across jobsites, trailers, shops, and trucks, and your money moves through draws, retainage, and subcontractor payments that fraudsters study closely.</p>
+          <p>Good security starts with how a business runs: where people work, which systems hold the data, and how money moves. We learn that first, then recommend controls that fit.</p>
           <p>RZSystems pairs bank-grade security discipline, earned protecting banks and mortgage institutions, with years of hands-on technology leadership inside the construction industry. We know the auditors' standards and we know month-end close, so our security is rigorous and still fits how you actually work.</p>
         </div>
         <div>
           <h3 style="margin-bottom:8px;">What that means for you</h3>
           <ul class="ticks">
-            <li>Priorities driven by real contractor threats, not generic checklists.</li>
+            <li>Priorities driven by the threats your business faces, not generic checklists.</li>
             <li>Controls sized for a small business budget, not an enterprise one.</li>
-            <li>No translation layer. We already speak ERP, telematics, and jobsite.</li>
+            <li>Practical knowledge of the accounting, fleet, and field systems businesses run on.</li>
             <li>One accountable partner for your security program.</li>
           </ul>
         </div>
@@ -456,16 +526,71 @@
     </div>
   </section>
 
+  <!-- ================= HOW WE TEST ================= -->
+  <section id="testing" class="dark">
+    <div class="inner">
+      <p class="section-kicker">For Custom Software Developers - How We Test</p>
+      <h2>Agreed in writing, limited in scope, and kept private.</h2>
+      <p class="section-intro">Security testing means being trusted with access to your systems. These are the rules we work under.</p>
+      <div class="threats">
+        <div class="threat">
+          <h3>Agreement and Scope First</h3>
+          <p>Every test requires an explicit service agreement and a detailed outline of scope. We don't test anything outside that scope.</p>
+        </div>
+        <div class="threat">
+          <h3>AI Where It's Safe</h3>
+          <p>We scan with Tenable Nessus. Where it is appropriate and safe, we use OpenAI, Anthropic, and open-weight models to automate testing. A person reviews every result before you see it.</p>
+        </div>
+        <div class="threat">
+          <h3>Your Findings Stay Private</h3>
+          <p>We keep your findings in permission-protected Google Workspace files, and only for as long as needed or agreed with you.</p>
+        </div>
+      </div>
+      <p class="section-links"><a href="/how-we-test.html">Read how we test &rarr;</a> <a href="/sample-report.html">See a sample report &rarr;</a></p>
+    </div>
+  </section>
+
+  <!-- ================= WORK SAMPLES ================= -->
+  <section id="work" class="alt">
+    <div class="inner">
+      <p class="section-kicker">Work Samples</p>
+      <h2>See how we work before you hire us.</h2>
+      <p class="section-intro">A sample report shows what you would receive. The articles are from Ray Zupancic's technical blog, Grumblesoft.</p>
+      <div class="samples">
+        <div class="card">
+          <span class="tag">Sample report</span>
+          <h3><a href="/sample-report.html">Application Security Report</a></h3>
+          <p>Problem code from a fictional contractor's web portal, why it matters, and how to improve it.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Case study</span>
+          <h3><a href="https://www.grumblesoft.com/articles/compromised-email-accounts-used-for-scamming-contacts.html" target="_blank" rel="noopener">A Compromised Email Account Used to Scam Contacts</a></h3>
+          <p>How an attacker used forwarding and filter rules to hide a gift card scam, and what the account owner needed to check.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Analysis</span>
+          <h3><a href="https://www.grumblesoft.com/articles/cve-growth-2026.html" target="_blank" rel="noopener">2026: The Year the CVE Count Broke</a></h3>
+          <p>Why the number of published vulnerabilities jumped in 2026, including the role of AI systems that find them.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Guide</span>
+          <h3><a href="https://www.grumblesoft.com/articles/reducing-phishing-email-click-rates.html" target="_blank" rel="noopener">Best Practices for Simulated Phishing Campaigns</a></h3>
+          <p>How to design phishing tests so that the results can be compared and employees improve over time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= ABOUT ================= -->
-  <section id="about" class="alt">
+  <section id="about">
     <div class="inner">
       <p class="section-kicker">About</p>
       <h2>About RZSystems</h2>
       <div class="about-grid">
         <div>
           <p>RZSystems is the security consulting practice of Ray Zupancic, CISSP, CISM, CISA. Ray has extensive experience in financial-sector security, protecting banks and mortgage institutions where audits are constant and the standards are strict. Over his career he has also worked as a network engineer, data scientist, and programmer, and has led technology as an executive manager and CTO.</p>
-          <p>That range matters for security. He can configure the firewall himself, trace how your ERP and fleet data actually flow, and sit across from your banker or insurance broker as a peer. His recent focus is bringing that financial-sector rigor to the construction industry: vulnerability scanning and risk rating with Tenable, network and firewall defense, Google Workspace hardening, and protecting the payment processes contractors depend on.</p>
-          <p>The practice exists for one reason: small and mid-sized contractors deserve the same quality of security thinking that large general contractors get, without hiring a full-time security team to get it.</p>
+          <p>That range matters for security. He can configure the firewall himself, trace how your business data actually flows, and sit across from your banker or insurance broker as a peer. His recent work has brought that financial-sector rigor to the construction industry, and RZSystems offers the same to businesses in any field: vulnerability scanning and risk rating with Tenable, network and firewall defense, Google Workspace hardening, and protecting payment processes.</p>
+          <p>The practice exists for one reason: small and mid-sized businesses deserve the same quality of security thinking that large companies get, without hiring a full-time security team to get it.</p>
           <p class="blog-link"><a href="https://www.grumblesoft.com" target="_blank" rel="noopener">Visit our technical blog &rarr;</a> For security analysts.</p>
         </div>
         <div class="about-aside">
@@ -480,7 +605,7 @@
             <li>▸ Network engineer, data scientist &amp; programmer by trade</li>
             <li>▸ Executive manager &amp; CTO by role</li>
             <li>▸ Hourly security consultations available</li>
-            <li>▸ Sized and priced for contractors</li>
+            <li>▸ Sized and priced for small and mid-sized businesses</li>
           </ul>
         </div>
       </div>
@@ -509,8 +634,8 @@
 
 <footer>
   <div class="inner">
-    <span>© 2026 RZSystems · Cybersecurity for Construction</span>
-    <span><a href="https://www.grumblesoft.com" target="_blank" rel="noopener">Technical blog</a> &nbsp;·&nbsp; <a href="#top">Back to top ↑</a></span>
+    <span>© 2026 RZSystems · Cybersecurity Consulting<br>RZSystems is operated by RZ Systems LLC, a Colorado limited liability company</span>
+    <span><a href="/security.html">Report a vulnerability</a> &nbsp;·&nbsp; <a href="https://www.grumblesoft.com" target="_blank" rel="noopener">Technical blog</a> &nbsp;·&nbsp; <a href="#top">Back to top ↑</a></span>
   </div>
 </footer>
 
